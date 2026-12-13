@@ -25,7 +25,7 @@ def analyze(root=OUT):
         raise ValueError(f"Checkpoint set mismatch: missing={missing}, unexpected={unexpected}")
 
     integrity = dict(blocks=0, trajectories=0, paired_initial_sets=0,
-                     unique_trajectories=0, feasible_grid_points=0)
+                     duplicate_free_trajectories=0, feasible_grid_points=0)
     for task in TASKS:
         graph, points, bank, lookup, observations, feasible = data(task)
         optimum = float(min(feasible.values()))
@@ -63,7 +63,7 @@ def analyze(root=OUT):
             integrity["blocks"] += 1
             integrity["trajectories"] += len(MODES)
             integrity["paired_initial_sets"] += 1
-            integrity["unique_trajectories"] += len(MODES)
+            integrity["duplicate_free_trajectories"] += len(MODES)
             integrity["feasible_grid_points"] += len(feasible)
 
     result = summarize(root)
