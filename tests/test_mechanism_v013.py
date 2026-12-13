@@ -1,11 +1,13 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from experiments.mechanism_v013 import (
     MODES, PACKS, TASKS, data, graphs, physical_features, response,
 )
-from experiments.validate_mechanism_v013 import _validate_runs, replay_block
+from experiments.validate_mechanism_v013 import _validate_runs, block, replay_block
 
 
 class TestMechanismV013(unittest.TestCase):
@@ -63,6 +65,15 @@ class TestMechanismV013(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid trajectory"):
             _validate_runs(corrupt, len(points), feasible, row["optimum"],
                            budget=6, initial=4)
+        with TemporaryDirectory() as tmp:
+            job = (Path(tmp), "local_efficiency", 3100)
+            first = block(job, budget=6, draws=16)
+            checkpoint = Path(tmp) / "local_efficiency" / "3100.json"
+            stamp = checkpoint.stat().st_mtime_ns
+            second = block(job, budget=6, draws=16)
+            self.assertFalse(first["resumed"])
+            self.assertTrue(second["resumed"])
+            self.assertEqual(checkpoint.stat().st_mtime_ns, stamp)
 
 
 if __name__ == "__main__":
