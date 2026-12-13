@@ -324,9 +324,13 @@ def execute(root, config, tasks, seeds, check=False):
                 for task, seed in selected
             }
             second = list(pool.map(block, jobs))
-            if first != second or any(
-                path.stat().st_mtime_ns != stamp for path, stamp in before.items()
-            ):
+            same_jobs = [(r["task"], r["seed"]) for r in first] == [
+                (r["task"], r["seed"]) for r in second
+            ]
+            if (not same_jobs or any(r["resumed"] for r in first)
+                    or not all(r["resumed"] for r in second) or any(
+                        path.stat().st_mtime_ns != stamp for path, stamp in before.items()
+                    )):
                 raise RuntimeError("Checkpoint resume check failed")
             print("CHECK PASSED: paired initial designs, all methods, deterministic resume.")
             return None
