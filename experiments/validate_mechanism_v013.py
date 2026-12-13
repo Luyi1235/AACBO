@@ -161,6 +161,9 @@ def plan():
              ROOT / "examples" / "trend_otter.py",
              ROOT / "examples" / "residual_otter.py",
              ROOT / "experiments" / "mechanism_v013.py",
+             ROOT / "experiments" / "analyze_mechanism_v013.py",
+             ROOT / "experiments" / "pilot_v010.py",
+             ROOT / "experiments" / "launch_v010.py",
              Path(__file__)]
     return dict(
         protocol="v0.13 pre-registered physical mechanism heterogeneity",
