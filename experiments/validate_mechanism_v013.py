@@ -82,9 +82,12 @@ def _validate_runs(runs, size, feasible, optimum, budget=BUDGET, initial=INITIAL
             if set(step) != set(STRUCTURES[mode]):
                 raise ValueError(f"Unexpected terminal hypotheses ({mode})")
             probabilities = [item["weight"] for item in step.values()]
-            if (not all(math.isfinite(p) and 0 <= p <= 1 for p in probabilities)
+            details = list(step.values())
+            if (not all(math.isfinite(item["weight"]) and 0 <= item["weight"] <= 1
+                        and math.isfinite(item["prior"]) and item["prior"] > 0
+                        and math.isfinite(item["log_evidence"]) for item in details)
                     or not math.isclose(sum(probabilities), 1.0, abs_tol=1e-12)):
-                raise ValueError(f"Invalid posterior weights ({mode})")
+                raise ValueError(f"Invalid posterior weights/evidence ({mode})")
         if not math.isfinite(run["selection_s"]) or run["selection_s"] < 0:
             raise ValueError(f"Invalid selection time ({mode})")
     if any(start != starts[0] for start in starts[1:]):
@@ -242,9 +245,27 @@ def summarize(root, tasks=TASKS, seeds=SEEDS):
             mean_feasible_evaluations=float(np.mean([r["feasible_count"] for r in rows])),
             mean_selection_s=float(np.mean([r["selection_s"] for r in rows])),
             per_task={
-                task: float(np.mean([
-                    records[task][seed]["runs"][mode]["within005"] for seed in seeds
-                ]))
+                task: dict(
+                    first005=float(np.mean([
+                        records[task][seed]["runs"][mode]["within005"] for seed in seeds
+                    ])),
+                    first_feasible=float(np.mean([
+                        records[task][seed]["runs"][mode]["first_feasible"] for seed in seeds
+                    ])),
+                    hit6=int(sum(records[task][seed]["runs"][mode]["within005"] <= 6
+                                 for seed in seeds)),
+                    hit12=int(sum(records[task][seed]["runs"][mode]["within005"] <= BUDGET
+                                  for seed in seeds)),
+                    exact_hits=int(sum(records[task][seed]["runs"][mode]["exact"] <= BUDGET
+                                       for seed in seeds)),
+                    mean_final_regret=(
+                        float(np.mean([records[task][seed]["runs"][mode]["final_regret"]
+                                       for seed in seeds
+                                       if records[task][seed]["runs"][mode]["final_regret"] is not None]))
+                        if any(records[task][seed]["runs"][mode]["final_regret"] is not None
+                               for seed in seeds) else None
+                    ),
+                )
                 for task in tasks
             },
         )
@@ -288,7 +309,11 @@ def execute(root, config, tasks, seeds, check=False):
     )
     jobs = [(root, task, seed) for task, seed in selected]
     with ProcessPoolExecutor(max_workers=2, initializer=_worker_init) as pool:
-        first = list(pool.map(block, jobs))
+        first = []
+        for count, result in enumerate(pool.map(block, jobs), 1):
+            first.append(result)
+            if not check and (count % 8 == 0 or count == len(jobs)):
+                print(f"v0.13: {count}/{len(jobs)} paired blocks", flush=True)
         if check:
             before = {
                 root / task / f"{seed}.json":
