@@ -190,9 +190,14 @@ def _manifest(config):
 
 
 def _worker_init():
-    # Each child is restricted to the same two low-priority physical cores.
-    from experiments.pilot_v010 import limit
-    limit()
+    # Windows workers inherit the workstation's two-core mask; CI smoke tests
+    # use one numerical thread without importing platform-specific APIs.
+    if os.name == "nt":
+        from experiments.pilot_v010 import limit
+        limit()
+    else:
+        from threadpoolctl import threadpool_limits
+        threadpool_limits(1)
 
 
 def summarize(root, tasks=TASKS, seeds=SEEDS):
