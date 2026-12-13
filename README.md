@@ -1,5 +1,7 @@
 # AACBO — Architecture-Aware Causal Bayesian Optimization
 
+> **当前研究入口（2026-12-13）：[算法状态、实验与待解决问题](HANDOFF.md)**。以下早期项目说明保留作背景；当前算法尚未冻结。
+
 **面向层次化混合变量飞行器多学科设计的构型感知因果贝叶斯优化**
 
 *Architecture-Aware Causal Bayesian Optimization for Hierarchical Mixed-Variable Multidisciplinary Aircraft Design*
