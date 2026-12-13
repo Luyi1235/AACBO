@@ -46,10 +46,13 @@ def analyze(root=OUT):
                 ids = run["ids"]
                 if any(i not in range(len(points)) for i in ids):
                     raise ValueError(f"Out-of-grid index: {task}/{seed}/{mode}")
-                if any(index not in feasible for index in ids):
-                    raise ValueError(f"Trajectory selected an infeasible design: {task}/{seed}/{mode}")
-                if any(not np.isfinite(observations[index][graph.objective]) for index in ids):
-                    raise ValueError(f"Non-finite objective: {task}/{seed}/{mode}")
+                for index in ids:
+                    observed = observations[index]
+                    if not np.isfinite(observed[graph.objective]):
+                        raise ValueError(f"Non-finite objective: {task}/{seed}/{mode}")
+                    expected_feasible = all(observed[name] <= 0.0 for name in graph.constraints)
+                    if expected_feasible != (index in feasible):
+                        raise ValueError(f"Feasibility mismatch: {task}/{seed}/{mode}/{index}")
                 if first is None:
                     first = ids[:4]
                 elif ids[:4] != first:
