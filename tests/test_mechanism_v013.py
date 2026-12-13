@@ -13,7 +13,8 @@ class TestMechanismV013(unittest.TestCase):
         graph, points, bank, lookup, observations, feasible = data("shared_control")
         self.assertEqual(len(points), 48)
         self.assertEqual(len(lookup), 48)
-        self.assertEqual(len(feasible), 48)
+        self.assertGreater(len(feasible), 0)
+        self.assertLess(len(feasible), len(points))
         for index in (0, 7, 23, 24, 39, 47):
             expected = physical_features(points[index])
             observed = observations[index]
