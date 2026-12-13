@@ -1,5 +1,6 @@
 """Integrity checks and paired statistical analysis for v0.13."""
 import argparse
+import numpy as np
 from pathlib import Path
 
 from experiments.validate_mechanism_v013 import (
@@ -23,7 +24,6 @@ def analyze(root=OUT):
         unexpected = len(actual - expected)
         raise ValueError(f"Checkpoint set mismatch: missing={missing}, unexpected={unexpected}")
 
-    starts = {}
     integrity = dict(blocks=0, trajectories=0, paired_initial_sets=0,
                      unique_trajectories=0, feasible_grid_points=0)
     for task in TASKS:
@@ -46,10 +46,10 @@ def analyze(root=OUT):
                 ids = run["ids"]
                 if any(i not in range(len(points)) for i in ids):
                     raise ValueError(f"Out-of-grid index: {task}/{seed}/{mode}")
-                if [feasible.get(i) for i in ids] != [
-                    feasible.get(i) for i in ids
-                ]:
-                    raise ValueError(f"Invalid objective history: {task}/{seed}/{mode}")
+                if any(index not in feasible for index in ids):
+                    raise ValueError(f"Trajectory selected an infeasible design: {task}/{seed}/{mode}")
+                if any(not np.isfinite(observations[index][graph.objective]) for index in ids):
+                    raise ValueError(f"Non-finite objective: {task}/{seed}/{mode}")
                 if first is None:
                     first = ids[:4]
                 elif ids[:4] != first:
@@ -57,7 +57,6 @@ def analyze(root=OUT):
                 for j, index in enumerate(ids):
                     if graph.space.key(points[index]) not in lookup:
                         raise ValueError(f"Unknown design: {task}/{seed}/{mode}/{j}")
-            starts[task, seed] = first
             integrity["blocks"] += 1
             integrity["trajectories"] += len(MODES)
             integrity["paired_initial_sets"] += 1
