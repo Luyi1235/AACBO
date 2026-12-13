@@ -43,10 +43,10 @@ v0.12 独立复核与决策记录见 [AACBO_v012独立复核与v013计划.md](AA
 
 工作机项目根目录运行：
 
-\`\`\`powershell
+```powershell
 .\run_v013.cmd check
 .\run_v013.cmd all
-\`\`\`
+```
 
 all 会自动先做临时目录检查，完成后生成 summary 和 analysis。中断后重复运行可校验并续用 checkpoint。完成后上传整个 results/validation_v013/mechanisms/ 目录及终端日志。不要修改预注册系数或删减任务后混入同一批结果。
 
