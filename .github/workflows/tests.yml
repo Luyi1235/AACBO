@@ -31,7 +31,10 @@ jobs:
         run: python -m pip install --upgrade pip numpy scipy threadpoolctl
       - name: Compile source
         run: python -m compileall -q aacbo examples experiments tests
-      - name: Check experiment CLI
-        run: python -m experiments.validate_trend_pair_v012 --help
+      - name: Check experiment CLIs
+        run: |
+          python -m experiments.validate_trend_pair_v012 --help
+          python -m experiments.validate_mechanism_v013 --help
+          python -m experiments.analyze_mechanism_v013 --help
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
