@@ -95,7 +95,7 @@ def block(job):
             score = _score(ids, valid, optimum)
             if any(runs[mode].get(k) != v for k, v in score.items()):
                 raise ValueError(f"Corrupt score in checkpoint: {path} ({mode})")
-        return dict(label=label, seed=seed, cached=True)
+        return dict(label=label, seed=seed)
 
     runs, initial_ids = {}, None
     cfg = Config(seed=int(seed), initial=INITIAL, budget=BUDGET, draws=DRAWS,
@@ -120,7 +120,7 @@ def block(job):
 
     row = dict(**metadata, runs=runs)
     write(path, row)
-    return dict(label=label, seed=seed, cached=False)
+    return dict(label=label, seed=seed)
 
 
 def _worker_init():
