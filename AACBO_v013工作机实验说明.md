@@ -66,27 +66,27 @@ v0.13 是**解析合成压力测试**，不是 RCAIDE 结果，也不代表真�
 
 在项目根目录 PowerShell 或 CMD 中运行：
 
-\`\`\`powershell
+```powershell
 .\run_v013.cmd check
-\`\`\`
+```
 
 检查通过后，启动完整实验并自动分析：
 
-\`\`\`powershell
+```powershell
 .\run_v013.cmd all
-\`\`\`
+```
 
 若只需重新分析已经完成的结果：
 
-\`\`\`powershell
+```powershell
 .\run_v013.cmd analyze
-\`\`\`
+```
 
 all 会先重新执行临时目录 check，再运行 168 个配对块，最后执行原始记录完整性检查和统计分析。中断后可再次运行 all；已完成 checkpoint 会验证并复用，不会覆盖。
 
 ## 7. 输出文件
 
-\`\`\`text
+```text
 results/validation_v013/mechanisms/
   manifest.json
   summary.json
@@ -94,7 +94,7 @@ results/validation_v013/mechanisms/
   shared_control/3100.json
   ...
   mixed_mechanisms/3123.json
-\`\`\`
+```
 
 每个 checkpoint 保留五种方法的 12 个设计索引、首次 0.5% 近优命中、精确命中、终点 regret、可行评估数、选点耗时和每次选点前的机制后验权重。
 
