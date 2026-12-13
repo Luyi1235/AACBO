@@ -132,22 +132,22 @@ def replay_block(task, seed, budget=BUDGET, draws=DRAWS):
     )
 
 
-def block(job):
+def block(job, budget=BUDGET, draws=DRAWS):
     root, task, seed = job
     path = Path(root) / task / f"{seed}.json"
     expected = dict(
         task=task, seed=int(seed), optimum=float(min(data(task)[5].values())),
         grid_size=len(data(task)[1]), feasible_grid=len(data(task)[5]),
-        budget=BUDGET, initial=INITIAL, draws=DRAWS, revision=REVISION,
+        budget=budget, initial=min(INITIAL, budget), draws=draws, revision=REVISION,
     )
     if path.exists():
         row = read(path)
         if any(row.get(k) != v for k, v in expected.items()):
             raise ValueError(f"Incompatible checkpoint: {path}")
         _validate_runs(row["runs"], expected["grid_size"], data(task)[5],
-                       expected["optimum"])
+                       expected["optimum"], budget, expected["initial"])
         return dict(task=task, seed=seed, resumed=True)
-    row = replay_block(task, seed)
+    row = replay_block(task, seed, budget=budget, draws=draws)
     write(path, row)
     return dict(task=task, seed=seed, resumed=False)
 
