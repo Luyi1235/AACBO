@@ -10,7 +10,8 @@ if not exist "%PYTHON%" (
 
 if /i "%~1"=="check" (
   "%PYTHON%" -B -m experiments.validate_mechanism_v013 check
-  exit /b %errorlevel%
+  if errorlevel 1 exit /b 1
+  exit /b 0
 )
 
 if /i "%~1"=="all" (
@@ -19,12 +20,14 @@ if /i "%~1"=="all" (
   "%PYTHON%" -B -m experiments.validate_mechanism_v013 all
   if errorlevel 1 exit /b 1
   "%PYTHON%" -B -m experiments.analyze_mechanism_v013
-  exit /b %errorlevel%
+  if errorlevel 1 exit /b 1
+  exit /b 0
 )
 
 if /i "%~1"=="analyze" (
   "%PYTHON%" -B -m experiments.analyze_mechanism_v013
-  exit /b %errorlevel%
+  if errorlevel 1 exit /b 1
+  exit /b 0
 )
 
 echo Usage: run_v013.cmd check^|all^|analyze
