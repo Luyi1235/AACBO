@@ -49,7 +49,9 @@ def _score(ids, feasible, optimum, budget):
                      if value is not None and value <= optimum * ratio + 1e-9), budget + 1)
 
     best = min((v for v in values if v is not None), default=None)
+    first_feasible = next((j for j, value in enumerate(values, 1) if value is not None), budget + 1)
     return dict(
+        first_feasible=first_feasible,
         within005=hit(1.005),
         exact=hit(1.0),
         final_best=None if best is None else float(best),
@@ -92,8 +94,8 @@ def _validate_runs(runs, size, feasible, optimum, budget=BUDGET, initial=INITIAL
 def replay_block(task, seed, budget=BUDGET, draws=DRAWS):
     """Run all sharing controls on one fixed task/seed pair."""
     graph0, points, bank, lookup, _, feasible = data(task)
-    if len(feasible) != len(points):
-        raise ValueError(f"Expected every synthetic design to be feasible: {task}")
+    if not feasible:
+        raise ValueError(f"No feasible synthetic design: {task}")
     optimum = float(min(feasible.values()))
     initial = min(INITIAL, budget)
     if initial < 2 or budget <= initial:
@@ -229,9 +231,13 @@ def summarize(root, tasks=TASKS, seeds=SEEDS):
             first005=float(arrays[mode].mean()),
             hit6=int(np.sum(arrays[mode] <= 6)),
             hit12=int(np.sum(arrays[mode] <= BUDGET)),
+            first_feasible_mean=float(np.mean([r["first_feasible"] for r in rows])),
+            first_feasible_hits=int(sum(r["first_feasible"] <= BUDGET for r in rows)),
+            first_feasible6=int(sum(r["first_feasible"] <= 6 for r in rows)),
             exact_hits=int(sum(r["exact"] <= BUDGET for r in rows)),
             exact_mean=float(np.mean([r["exact"] for r in rows])),
-            mean_final_regret=float(np.mean([x for x in regrets if x is not None])),
+            mean_final_regret=(float(np.mean([x for x in regrets if x is not None]))
+                               if any(x is not None for x in regrets) else None),
             no_feasible=int(sum(r["final_best"] is None for r in rows)),
             mean_feasible_evaluations=float(np.mean([r["feasible_count"] for r in rows])),
             mean_selection_s=float(np.mean([r["selection_s"] for r in rows])),
