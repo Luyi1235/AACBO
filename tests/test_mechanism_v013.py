@@ -7,7 +7,7 @@ import numpy as np
 from experiments.mechanism_v013 import (
     MODES, PACKS, TASKS, data, graphs, physical_features, response,
 )
-from experiments.validate_mechanism_v013 import _validate_runs, block, replay_block
+from experiments.validate_mechanism_v013 import _validate_runs, block, execute, plan, replay_block
 
 
 class TestMechanismV013(unittest.TestCase):
@@ -46,6 +46,13 @@ class TestMechanismV013(unittest.TestCase):
         self.assertEqual(set(graphs()), set(MODES))
         for mode, names in expected.items():
             self.assertEqual(graphs()[mode].specs["terminal"].effects.names, names)
+
+    def test_process_pool_preflight_checks_resume_and_manifest(self):
+        with TemporaryDirectory() as tmp:
+            execute(
+                Path(tmp) / "preflight", plan(),
+                ("shared_control", "local_efficiency"), (3100, 3101), True,
+            )
 
     def test_paired_end_to_end_smoke_and_score_integrity(self):
         row = replay_block("local_efficiency", 3100, budget=6, draws=16)
