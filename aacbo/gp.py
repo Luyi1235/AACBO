@@ -90,7 +90,8 @@ class MechanismGP:
             self.components = [EffectGP(replace(spec, effects=e), X, groups, y, matern, origin)
                                for e in family.options]
             ll = np.array([c.log_evidence for c in self.components])
-            self.weights = softmax(np.log(family.prior) + (ll if family.update else 0.))
+            power = float(family.update) if family.evidence_power is None else family.evidence_power
+            self.weights = softmax(np.log(family.prior) + power*ll)
             self.rho = None
             for i, (name, c) in enumerate(zip(family.names, self.components)):
                 c.spread = family.spread
