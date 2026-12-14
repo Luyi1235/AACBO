@@ -198,10 +198,10 @@ def manifest():
 
 
 def summarize(root, tasks=m.TASKS, seeds=m.SEEDS, modes=m.MODES,
-              budget=m.BUDGET, initial=m.INITIAL):
+              budget=m.BUDGET, initial=m.INITIAL, draws=m.DRAWS):
     rows = {(task, seed): validate(read(Path(root) / task / f"{seed}.json"),
                                    task, seed, methods=modes, budget=budget,
-                                   draws=m.DRAWS, initial=initial)["runs"]
+                                   draws=draws, initial=initial)["runs"]
             for task in tasks for seed in seeds}
     boot = np.random.default_rng(4190).integers(len(seeds), size=(BOOT, len(seeds)))
 

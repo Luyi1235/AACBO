@@ -78,7 +78,7 @@ class TestMechanismV019(unittest.TestCase):
             v.validate(row, "shared_curvature", 4300, methods=modes,
                        budget=6, draws=16, initial=4)
             summary = v.summarize(root, tasks=("shared_curvature",), seeds=(4300,),
-                                  modes=modes, budget=6, initial=4)
+                                  modes=modes, budget=6, initial=4, draws=16)
             self.assertEqual(summary["blocks"], 1)
             self.assertEqual(summary["trajectories"], 2)
             self.assertEqual(
