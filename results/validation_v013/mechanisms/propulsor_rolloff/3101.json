@@ -1,0 +1,618 @@
+{
+  "task": "propulsor_rolloff",
+  "seed": 3101,
+  "optimum": 71.07796857859537,
+  "grid_size": 48,
+  "feasible_grid": 42,
+  "budget": 12,
+  "initial": 4,
+  "draws": 128,
+  "revision": "validation-v013-physical-mechanism-heterogeneity",
+  "runs": {
+    "shared_cv": {
+      "ids": [
+        5,
+        40,
+        47,
+        0,
+        7,
+        28,
+        30,
+        29,
+        26,
+        42,
+        44,
+        32
+      ],
+      "first_feasible": 1,
+      "within005": 1,
+      "exact": 13,
+      "final_best": 71.15931391420327,
+      "final_regret": 0.08134533560789237,
+      "feasible_count": 11,
+      "selection_s": 0.11142009997274727,
+      "terminal_weights": [
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -16.421769432929274,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -17.71692371831425,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -17.518232251603045,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -57.312205400233125,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -65.37557535316841,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -66.27837680848593,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -68.66812626626317,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 1.0,
+            "log_evidence": -70.73945854034022,
+            "weight": 1.0
+          }
+        }
+      ]
+    },
+    "private_cv": {
+      "ids": [
+        5,
+        40,
+        47,
+        0,
+        23,
+        7,
+        29,
+        31,
+        4,
+        6,
+        28,
+        26
+      ],
+      "first_feasible": 1,
+      "within005": 1,
+      "exact": 9,
+      "final_best": 71.07796857859537,
+      "final_regret": 0.0,
+      "feasible_count": 11,
+      "selection_s": 0.12139190011657774,
+      "terminal_weights": [
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -20.62398258579696,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -24.186161879100542,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -26.4918128993915,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -30.10424323090197,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -32.208415020848314,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -31.8440959989179,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -31.337361595350195,
+            "weight": 1.0
+          }
+        },
+        {
+          "private": {
+            "prior": 1.0,
+            "log_evidence": -30.978096768748856,
+            "weight": 1.0
+          }
+        }
+      ]
+    },
+    "four_hypothesis": {
+      "ids": [
+        5,
+        40,
+        47,
+        0,
+        7,
+        28,
+        30,
+        4,
+        6,
+        29,
+        26,
+        2
+      ],
+      "first_feasible": 1,
+      "within005": 1,
+      "exact": 8,
+      "final_best": 71.07796857859537,
+      "final_regret": 0.0,
+      "feasible_count": 10,
+      "selection_s": 0.11398570000892505,
+      "terminal_weights": [
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -16.421769432929274,
+            "weight": 0.3381748163039679
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -16.421774833940542,
+            "weight": 0.3381729898229068
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -16.48142024217072,
+            "weight": 0.31859227820435637
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -20.62398258579696,
+            "weight": 0.005059915668768882
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -17.71692371831425,
+            "weight": 0.36809676056741103
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -17.71697416098955,
+            "weight": 0.36807819325033436
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -18.05483549099103,
+            "weight": 0.26254803801609494
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -23.380749586416016,
+            "weight": 0.0012770081661595965
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -17.518232251603045,
+            "weight": 0.4670968955128255
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -17.53342341330408,
+            "weight": 0.460054775461382
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -19.37687883700002,
+            "weight": 0.07281268145101692
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -26.998843135961707,
+            "weight": 3.5647574775499364e-05
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -57.312205400233125,
+            "weight": 3.6939227862035003e-16
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -56.28968575483253,
+            "weight": 1.0269811039172623e-15
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -21.778195186939886,
+            "weight": 0.9993379237267986
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -29.09766268374711,
+            "weight": 0.0006620762732001639
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -65.39180944839963,
+            "weight": 7.927520498756283e-20
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -57.24916044399796,
+            "weight": 2.725491954631501e-16
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -21.411107001820568,
+            "weight": 0.9993411170620738
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -28.7354125768889,
+            "weight": 0.0006588829379260053
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -660.6505259455332,
+            "weight": 1.493395329073951e-278
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -399.00640620094464,
+            "weight": 6.379288100667706e-165
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -20.933601766290785,
+            "weight": 0.9993208295404581
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -28.227560782021662,
+            "weight": 0.0006791704595420583
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -667.792056729283,
+            "weight": 8.054050760995424e-282
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -427.264166860738,
+            "weight": 2.3224676651160726e-177
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -20.54990554475866,
+            "weight": 0.9993303495109003
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -27.85799030970368,
+            "weight": 0.000669650489099805
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.25,
+            "log_evidence": -668.6471323588438,
+            "weight": 9.336057308071998e-282
+          },
+          "offset": {
+            "prior": 0.25,
+            "log_evidence": -428.051494145119,
+            "weight": 2.880856030260221e-177
+          },
+          "residual": {
+            "prior": 0.25,
+            "log_evidence": -21.55270435302411,
+            "weight": 0.9993160488622945
+          },
+          "private": {
+            "prior": 0.25,
+            "log_evidence": -28.839644246881548,
+            "weight": 0.0006839511377055338
+          }
+        }
+      ]
+    },
+    "trend_pair": {
+      "ids": [
+        5,
+        40,
+        47,
+        0,
+        7,
+        28,
+        30,
+        4,
+        6,
+        29,
+        26,
+        2
+      ],
+      "first_feasible": 1,
+      "within005": 1,
+      "exact": 8,
+      "final_best": 71.07796857859537,
+      "final_regret": 0.0,
+      "feasible_count": 10,
+      "selection_s": 0.1121487999917008,
+      "terminal_weights": [
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -16.421769432929274,
+            "weight": 0.5149082819947547
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -16.48142024217072,
+            "weight": 0.48509171800524536
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -17.71692371831425,
+            "weight": 0.5836831785407487
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -18.05483549099103,
+            "weight": 0.41631682145925125
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -17.518232251603045,
+            "weight": 0.865139118553007
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -19.37687883700002,
+            "weight": 0.13486088144699304
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -57.312205400233125,
+            "weight": 3.696370065120561e-16
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -21.778195186939886,
+            "weight": 0.9999999999999996
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -65.39180944839963,
+            "weight": 7.932747250570565e-20
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -21.411107001820568,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -660.6505259455332,
+            "weight": 1.4944102883964353e-278
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -20.933601766290785,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -667.792056729283,
+            "weight": 8.059447774140166e-282
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -20.54990554475866,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -668.6471323588438,
+            "weight": 9.342447085386063e-282
+          },
+          "residual": {
+            "prior": 0.5,
+            "log_evidence": -21.55270435302411,
+            "weight": 1.0
+          }
+        }
+      ]
+    },
+    "binary": {
+      "ids": [
+        5,
+        40,
+        47,
+        0,
+        7,
+        28,
+        30,
+        21,
+        4,
+        6,
+        29,
+        26
+      ],
+      "first_feasible": 1,
+      "within005": 1,
+      "exact": 9,
+      "final_best": 71.07796857859537,
+      "final_regret": 0.0,
+      "feasible_count": 11,
+      "selection_s": 0.11218330007977784,
+      "terminal_weights": [
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -16.421769432929274,
+            "weight": 0.985258147857919
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -20.62398258579696,
+            "weight": 0.014741852142080984
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -17.71692371831425,
+            "weight": 0.9965427751663635
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -23.380749586416016,
+            "weight": 0.0034572248336364746
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -17.518232251603045,
+            "weight": 0.9999236885220203
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -26.998843135961707,
+            "weight": 7.631147797984694e-05
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -57.312205400233125,
+            "weight": 5.579300959309018e-13
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -29.09766268374711,
+            "weight": 0.999999999999442
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -59.693051760149494,
+            "weight": 1.2685541872137342e-12
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -32.299908460918274,
+            "weight": 0.9999999999987315
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -67.6958004511585,
+            "weight": 2.9518746636536843e-16
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -31.936879410978733,
+            "weight": 0.9999999999999998
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -663.3320384288584,
+            "weight": 3.699983697185314e-275
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -31.42946626897014,
+            "weight": 1.0
+          }
+        },
+        {
+          "shared": {
+            "prior": 0.5,
+            "log_evidence": -670.5986676806056,
+            "weight": 1.7858312058833198e-278
+          },
+          "private": {
+            "prior": 0.5,
+            "log_evidence": -31.059895796664975,
+            "weight": 1.0
+          }
+        }
+      ]
+    }
+  }
+}

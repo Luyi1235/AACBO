@@ -1,0 +1,1426 @@
+{
+  "revision": "v018-evidence-power-tempering",
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "tasks": [
+    "shared_smooth",
+    "shared_cross",
+    "nmc_parasitic_drag",
+    "lfp_induced_drag",
+    "nmc_climb_power",
+    "lfp_propulsor_rolloff",
+    "nmc_local_gain",
+    "lfp_local_loss"
+  ],
+  "definitions": {
+    "shared_smooth": [
+      "smooth",
+      "both",
+      0.0
+    ],
+    "shared_cross": [
+      "cross",
+      "both",
+      1.25
+    ],
+    "nmc_parasitic_drag": [
+      "parasite",
+      "nmc",
+      3.2
+    ],
+    "lfp_induced_drag": [
+      "induced",
+      "lfp",
+      2.6
+    ],
+    "nmc_climb_power": [
+      "climb",
+      "nmc",
+      1.35
+    ],
+    "lfp_propulsor_rolloff": [
+      "rolloff",
+      "lfp",
+      0.055
+    ],
+    "nmc_local_gain": [
+      "local_gain",
+      "nmc",
+      0.04
+    ],
+    "lfp_local_loss": [
+      "local_loss",
+      "lfp",
+      0.045
+    ]
+  },
+  "seeds": [
+    4200,
+    4201,
+    4202,
+    4203,
+    4204,
+    4205,
+    4206,
+    4207,
+    4208,
+    4209,
+    4210,
+    4211,
+    4212,
+    4213,
+    4214,
+    4215,
+    4216,
+    4217,
+    4218,
+    4219,
+    4220,
+    4221,
+    4222,
+    4223
+  ],
+  "modes": [
+    "shared",
+    "private",
+    "tau0",
+    "tau01",
+    "tau025",
+    "tau05",
+    "tau075",
+    "tau1"
+  ],
+  "evidence_power": {
+    "tau0": 0.0,
+    "tau01": 0.1,
+    "tau025": 0.25,
+    "tau05": 0.5,
+    "tau075": 0.75,
+    "tau1": 1.0
+  },
+  "grid": [
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 130,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 150,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 170,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "nmc",
+      "parallel": 190,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 195,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 225,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 255,
+      "speed": 71.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 55.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 55.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 55.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 57.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 57.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 57.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 59.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 59.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 59.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 61.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 61.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 61.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 63.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 63.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 63.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 65.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 65.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 65.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 67.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 67.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 67.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 69.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 69.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 69.0,
+      "climb": 3.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 71.0,
+      "climb": 2.0
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 71.0,
+      "climb": 2.5
+    },
+    {
+      "branch": "lfp",
+      "parallel": 285,
+      "speed": 71.0,
+      "climb": 3.0
+    }
+  ],
+  "budget": 16,
+  "initial": 4,
+  "draws": 128,
+  "fraction": 0.013,
+  "bootstrap": 10000,
+  "hashes": {
+    "aacbo/__init__.py": "792479e2360e1cae61ed2f77049f1cda1ae91327789cc81d1ce054d1679e7c6b",
+    "aacbo/compact.py": "ce3923e0ca415d9911de757159ea7e91fa83771da73444ec055ac47844666924",
+    "aacbo/effects.py": "15a5f087098ff3e8004aa290e39e6f49641d61e1f37568052c08ebbcb527fb00",
+    "aacbo/gp.py": "98cd9b7d6155bd2c9ef867565b49fe52f0904029af0aae7a42ad9c01a2d43eab",
+    "aacbo/graph.py": "60fdbd0d8bd11478ae59670bc347719c3776f2c2898de163ec1445aefda97e7d",
+    "aacbo/invariance.py": "79f7a1b2c064edf4ecc8fc23463dbf19f3e2c46af9a08ca78fd99109364c2e6d",
+    "aacbo/local.py": "4e6831d6940c847574504a734f0ade3ce7490dc6f047748af5b017e65d18963d",
+    "aacbo/optimizer.py": "5b5153daf5bb5776f8c9e7d8fe41a77e1cb9413ed8103fab730b37599f8e6da9",
+    "aacbo/planning.py": "75e0a0cbe10e45cc5ff4df73f4cbc1ac606b9f044185491ef54ed4edffe5df5a",
+    "aacbo/search.py": "276968c82909989e51dbaa630b7183e5305f0d0ef9f39a555b9fdd285f7511ba",
+    "aacbo/space.py": "719c1d42703a61472ba51df5abbcfecd1501516713f79e00d5f0c42393cd1730",
+    "examples/otter.py": "abb362fa6ef54687fb3248ec7fa4db90fc603be76f94e8b09d848f0091a522c1",
+    "examples/trend_otter.py": "0972054be97721dd0a56a7789436f82fad5c6e1cb97ec5e348ab618a6a4e16c3",
+    "examples/residual_otter.py": "81a830cfb7c1de2925c8b9461c733651dbede8b9b92b1a2da3c52aa53ec42967",
+    "experiments/mechanism_v018.py": "9f82cbcc15552408e1d8cbd3ae0d2e403879fedd4b58e05de37e3117f08aedd1",
+    "experiments/validate_mechanism_v018.py": "33f4f3064a3ae8b48cd0b6cffb54d3bf79dd2a2305722ee384e3e5fe6cb91ba4",
+    "experiments/validate_mechanism_v013.py": "1456be0bc21af3b24ca7f25e701208d19832474029cd1bef824351989934bd92",
+    "experiments/pilot_v010.py": "76cb40f203d738c6f67b5f4d345bc590c87d114280e87c091bcaf0a8c3ce47d3",
+    "experiments/launch_v010.py": "248788ba88b2a7f21dea968a7227e6344be2181c31b6b4405603a37f4bdcbb9f"
+  }
+}

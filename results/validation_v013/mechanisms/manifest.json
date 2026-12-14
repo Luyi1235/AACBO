@@ -1,0 +1,476 @@
+{
+  "config": {
+    "protocol": "v0.13 pre-registered physical mechanism heterogeneity",
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "tasks": [
+      "shared_control",
+      "parasite_drag",
+      "induced_drag",
+      "climb_power",
+      "propulsor_rolloff",
+      "local_efficiency",
+      "mixed_mechanisms"
+    ],
+    "definitions": {
+      "shared_control": {
+        "mechanism": "none",
+        "branch": null
+      },
+      "parasite_drag": {
+        "mechanism": "branch-specific parasitic-drag coefficient",
+        "branch": "lfp",
+        "delta_kwh_per_dynamic": 12.0
+      },
+      "induced_drag": {
+        "mechanism": "branch-specific induced-drag coefficient",
+        "branch": "lfp",
+        "delta_kwh_per_induced": -18.0
+      },
+      "climb_power": {
+        "mechanism": "branch-specific climb-power coefficient",
+        "branch": "lfp",
+        "delta_kwh_per_dh": 1800.0
+      },
+      "propulsor_rolloff": {
+        "mechanism": "branch-specific quadratic propulsor-efficiency rolloff",
+        "branch": "lfp",
+        "delta_kwh_per_curvature": 55.0
+      },
+      "local_efficiency": {
+        "mechanism": "localized speed-dependent propulsor-efficiency loss",
+        "branch": "lfp",
+        "peak_kwh": 2.8,
+        "center_speed_mps": 65.0,
+        "width_mps": 1.6
+      },
+      "mixed_mechanisms": {
+        "mechanism": "combined parasitic, induced, propulsor and local effects",
+        "branch": "lfp",
+        "delta_kwh_per_dynamic": 12.0,
+        "delta_kwh_per_induced": -18.0,
+        "delta_kwh_per_curvature": 45.0,
+        "peak_kwh": 1.8,
+        "center_speed_mps": 65.0,
+        "width_mps": 1.8
+      }
+    },
+    "modes": [
+      "shared_cv",
+      "private_cv",
+      "four_hypothesis",
+      "trend_pair",
+      "binary"
+    ],
+    "structures": {
+      "shared_cv": [
+        "shared"
+      ],
+      "private_cv": [
+        "private"
+      ],
+      "four_hypothesis": [
+        "shared",
+        "offset",
+        "residual",
+        "private"
+      ],
+      "trend_pair": [
+        "shared",
+        "residual"
+      ],
+      "binary": [
+        "shared",
+        "private"
+      ]
+    },
+    "seeds": [
+      3100,
+      3101,
+      3102,
+      3103,
+      3104,
+      3105,
+      3106,
+      3107,
+      3108,
+      3109,
+      3110,
+      3111,
+      3112,
+      3113,
+      3114,
+      3115,
+      3116,
+      3117,
+      3118,
+      3119,
+      3120,
+      3121,
+      3122,
+      3123
+    ],
+    "grid": [
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 58.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 58.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 61.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 61.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 65.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 65.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 68.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 125,
+        "speed": 68.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 58.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 58.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 61.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 61.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 65.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 65.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 68.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 150,
+        "speed": 68.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 58.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 58.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 61.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 61.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 65.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 65.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 68.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "nmc",
+        "parallel": 175,
+        "speed": 68.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 58.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 58.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 61.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 61.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 65.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 65.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 68.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 200,
+        "speed": 68.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 58.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 58.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 61.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 61.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 65.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 65.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 68.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 240,
+        "speed": 68.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 58.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 58.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 61.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 61.5,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 65.0,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 65.0,
+        "climb": 2.7
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 68.5,
+        "climb": 2.3
+      },
+      {
+        "branch": "lfp",
+        "parallel": 280,
+        "speed": 68.5,
+        "climb": 2.7
+      }
+    ],
+    "packs": {
+      "nmc": [
+        125,
+        150,
+        175
+      ],
+      "lfp": [
+        200,
+        240,
+        280
+      ]
+    },
+    "speed": [
+      58.0,
+      61.5,
+      65.0,
+      68.5
+    ],
+    "climb": [
+      2.3,
+      2.7
+    ],
+    "budget": 12,
+    "initial": 4,
+    "draws": 128,
+    "residual_fraction": 0.013,
+    "hashes": {
+      "aacbo\\__init__.py": "792479e2360e1cae61ed2f77049f1cda1ae91327789cc81d1ce054d1679e7c6b",
+      "aacbo\\compact.py": "ce3923e0ca415d9911de757159ea7e91fa83771da73444ec055ac47844666924",
+      "aacbo\\effects.py": "b0fc63dcc27497599cbeb8f05b9192064aa8694bb5278bb686dcc7b23fed453e",
+      "aacbo\\gp.py": "ca51a52c48ba750f2668575281eb25f58f792763acde197240bb610398ba8603",
+      "aacbo\\graph.py": "60fdbd0d8bd11478ae59670bc347719c3776f2c2898de163ec1445aefda97e7d",
+      "aacbo\\invariance.py": "79f7a1b2c064edf4ecc8fc23463dbf19f3e2c46af9a08ca78fd99109364c2e6d",
+      "aacbo\\local.py": "4e6831d6940c847574504a734f0ade3ce7490dc6f047748af5b017e65d18963d",
+      "aacbo\\optimizer.py": "5b5153daf5bb5776f8c9e7d8fe41a77e1cb9413ed8103fab730b37599f8e6da9",
+      "aacbo\\planning.py": "75e0a0cbe10e45cc5ff4df73f4cbc1ac606b9f044185491ef54ed4edffe5df5a",
+      "aacbo\\search.py": "276968c82909989e51dbaa630b7183e5305f0d0ef9f39a555b9fdd285f7511ba",
+      "aacbo\\space.py": "719c1d42703a61472ba51df5abbcfecd1501516713f79e00d5f0c42393cd1730",
+      "examples\\otter.py": "abb362fa6ef54687fb3248ec7fa4db90fc603be76f94e8b09d848f0091a522c1",
+      "examples\\trend_otter.py": "0972054be97721dd0a56a7789436f82fad5c6e1cb97ec5e348ab618a6a4e16c3",
+      "examples\\residual_otter.py": "81a830cfb7c1de2925c8b9461c733651dbede8b9b92b1a2da3c52aa53ec42967",
+      "experiments\\mechanism_v013.py": "9bb222d5658b14951ed343d256efcd2168deae8ed96953ff82e9aa3d40baa5c8",
+      "experiments\\analyze_mechanism_v013.py": "49145eb85e2400f2bb1fe35307d5fa6c841a3f071c8e2d530129fd3327cba73f",
+      "experiments\\pilot_v010.py": "76cb40f203d738c6f67b5f4d345bc590c87d114280e87c091bcaf0a8c3ce47d3",
+      "experiments\\launch_v010.py": "248788ba88b2a7f21dea968a7227e6344be2181c31b6b4405603a37f4bdcbb9f",
+      "experiments\\validate_mechanism_v013.py": "1456be0bc21af3b24ca7f25e701208d19832474029cd1bef824351989934bd92"
+    }
+  },
+  "experiment": {
+    "revision": "validation-v013-physical-mechanism-heterogeneity",
+    "tasks": [
+      "shared_control",
+      "parasite_drag",
+      "induced_drag",
+      "climb_power",
+      "propulsor_rolloff",
+      "local_efficiency",
+      "mixed_mechanisms"
+    ],
+    "modes": [
+      "shared_cv",
+      "private_cv",
+      "four_hypothesis",
+      "trend_pair",
+      "binary"
+    ],
+    "budget": 12,
+    "initial": 4,
+    "draws": 128,
+    "blocks": 168,
+    "trajectories": 840
+  }
+}

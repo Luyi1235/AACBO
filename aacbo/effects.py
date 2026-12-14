@@ -28,6 +28,9 @@ class EffectFamily:
     prior: tuple[float, ...]
     update: bool = True
     spread: float = 1.
+    # Power applied to log marginal evidence for generalized Bayesian model weights.
+    # None preserves the historical update=True/False behavior.
+    evidence_power: float | None = None
 
     def __post_init__(self):
         if (not self.names or len(set(self.names)) != len(self.names)
@@ -35,7 +38,9 @@ class EffectFamily:
                 or len(self.options) != len(self.names) or len(self.prior) != len(self.names)
                 or not np.isfinite(self.prior).all() or min(self.prior) <= 0
                 or not np.isclose(sum(self.prior), 1.) or not np.isfinite(self.spread)
-                or self.spread <= 0 or not isinstance(self.update, bool)):
+                or self.spread <= 0 or not isinstance(self.update, bool)
+                or (self.evidence_power is not None and
+                    (not np.isfinite(self.evidence_power) or not 0. <= self.evidence_power <= 1.))):
             raise ValueError("Invalid sharing hypotheses, probabilities or predictive scale")
         if any(e.mean != self.options[0].mean or e.sd != self.options[0].sd for e in self.options):
             raise ValueError("Sharing alternatives must have identical within-path priors")

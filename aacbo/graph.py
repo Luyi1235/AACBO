@@ -121,7 +121,7 @@ class Graph:
                 raise ValueError(f"Non-finite {n.name}")
         return x
 
-    def fit(self, history, draws, seed, *, frozen=None):
+    def fit(self, history, draws, seed, *, frozen=None, frozen_weights=None):
         data = {name: [] for name in self.specs}
         for row in history:
             if row["status"] != "complete":
@@ -130,7 +130,11 @@ class Graph:
             for node in self.paths[x["branch"]]:
                 if isinstance(node, Learned):
                     data[node.name].append(([x[k] for k in node.parents], x["branch"], x[node.name]))
-        models = {k: MechanismGP(n, data[k], (frozen or {}).get(k)) for k, n in self.specs.items()}
+        if frozen_weights is not None and not set(frozen_weights).issubset(self.specs):
+            raise ValueError("Unknown mechanism in frozen structure weights")
+        models = {k: MechanismGP(n, data[k], (frozen or {}).get(k),
+                                 (frozen_weights or {}).get(k))
+                  for k, n in self.specs.items()}
         return Posterior(self, models, draws, seed)
 
 

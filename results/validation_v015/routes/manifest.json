@@ -1,0 +1,650 @@
+{
+  "revision": "v015-frozen-scale-route-transfer",
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "routes": [
+    97,
+    98,
+    100,
+    101,
+    106,
+    109,
+    110,
+    112
+  ],
+  "seeds": [
+    3100,
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    3107,
+    3108,
+    3109,
+    3110,
+    3111,
+    3112,
+    3113,
+    3114,
+    3115,
+    3116,
+    3117,
+    3118,
+    3119,
+    3120,
+    3121,
+    3122,
+    3123
+  ],
+  "modes": [
+    "shared_cv",
+    "private_cv",
+    "guard_cv",
+    "trend_pair",
+    "binary",
+    "scaled_pair",
+    "scaled_terminal_shared",
+    "scaled_terminal_private",
+    "scaled_full_shared",
+    "scaled_full_private"
+  ],
+  "new": [
+    "scaled_pair",
+    "scaled_terminal_shared",
+    "scaled_terminal_private",
+    "scaled_full_shared",
+    "scaled_full_private"
+  ],
+  "budget": 12,
+  "initial": 4,
+  "draws": 128,
+  "priors": {
+    "97": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548
+      ],
+      "scaled": [
+        85.6548,
+        85.6548,
+        85.6548,
+        683.5371099061747,
+        85.6548
+      ],
+      "spans": [
+        0.29032258064516125,
+        0.48993676307950207,
+        0.0017319587628865987,
+        0.03225806451612909
+      ],
+      "residual_sd": 1.1838580872601794
+    },
+    "98": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999
+      ],
+      "scaled": [
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999,
+        610.7598680591642,
+        86.63759999999999
+      ],
+      "spans": [
+        0.28800000000000014,
+        0.47717943472599966,
+        0.001959183673469387,
+        0.032000000000000056
+      ],
+      "residual_sd": 1.1965907619118312
+    },
+    "100": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548
+      ],
+      "scaled": [
+        85.6548,
+        85.6548,
+        85.6548,
+        1163.3430917607063,
+        85.6548
+      ],
+      "spans": [
+        0.3320158102766797,
+        0.5342270526132021,
+        0.0009600000000000009,
+        0.03689064558629774
+      ],
+      "residual_sd": 1.116809368090279
+    },
+    "101": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999
+      ],
+      "scaled": [
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999,
+        830.651071328294,
+        84.74759999999999
+      ],
+      "spans": [
+        0.25396825396825407,
+        0.42648264354686105,
+        0.0014257425742574244,
+        0.031746031746031744
+      ],
+      "residual_sd": 1.1842945967452894
+    },
+    "106": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999
+      ],
+      "scaled": [
+        86.63759999999999,
+        86.63759999999999,
+        86.63759999999999,
+        657.3962186021695,
+        86.63759999999999
+      ],
+      "spans": [
+        0.28800000000000014,
+        0.47717943472599966,
+        0.00181132075471698,
+        0.032000000000000056
+      ],
+      "residual_sd": 1.1907554148265704
+    },
+    "109": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548
+      ],
+      "scaled": [
+        85.6548,
+        85.6548,
+        85.6548,
+        750.0009886516679,
+        85.6548
+      ],
+      "spans": [
+        0.29032258064516125,
+        0.48993676307950207,
+        0.0015412844036697257,
+        0.03225806451612909
+      ],
+      "residual_sd": 1.1559648265456905
+    },
+    "110": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548,
+        85.6548
+      ],
+      "scaled": [
+        85.6548,
+        85.6548,
+        85.6548,
+        1262.2681342842247,
+        85.6548
+      ],
+      "spans": [
+        0.3320158102766797,
+        0.5342270526132021,
+        0.0008727272727272736,
+        0.03689064558629774
+      ],
+      "residual_sd": 1.1016158262844153
+    },
+    "112": {
+      "parents": [
+        "dynamic",
+        "induced",
+        "dh",
+        "curvature"
+      ],
+      "raw": [
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999
+      ],
+      "scaled": [
+        84.74759999999999,
+        84.74759999999999,
+        84.74759999999999,
+        917.7470434383727,
+        84.74759999999999
+      ],
+      "spans": [
+        0.25396825396825407,
+        0.42648264354686105,
+        0.0012857142857142846,
+        0.031746031746031744
+      ],
+      "residual_sd": 1.1799604844207638
+    }
+  },
+  "folds": {
+    "97": {
+      "fraction": 0.013821269645836305,
+      "labels": [
+        98,
+        100,
+        101,
+        106,
+        109,
+        110,
+        112
+      ],
+      "n": 1344,
+      "score": -4.654682015707959,
+      "baseline": -4.5343518026168494
+    },
+    "98": {
+      "fraction": 0.013811448630985062,
+      "labels": [
+        97,
+        100,
+        101,
+        106,
+        109,
+        110,
+        112
+      ],
+      "n": 1344,
+      "score": -4.707932061615441,
+      "baseline": -4.588654759387034
+    },
+    "100": {
+      "fraction": 0.013038491340710376,
+      "labels": [
+        97,
+        98,
+        101,
+        106,
+        109,
+        110,
+        112
+      ],
+      "n": 1344,
+      "score": -4.734230173536257,
+      "baseline": -4.656534464223638
+    },
+    "101": {
+      "fraction": 0.013974373277181767,
+      "labels": [
+        97,
+        98,
+        100,
+        106,
+        109,
+        110,
+        112
+      ],
+      "n": 1344,
+      "score": -4.625114539687467,
+      "baseline": -4.493355599613214
+    },
+    "106": {
+      "fraction": 0.013744095113744732,
+      "labels": [
+        97,
+        98,
+        100,
+        101,
+        109,
+        110,
+        112
+      ],
+      "n": 1344,
+      "score": -4.703006506743153,
+      "baseline": -4.587331496655208
+    },
+    "109": {
+      "fraction": 0.013495622271556184,
+      "labels": [
+        97,
+        98,
+        100,
+        101,
+        106,
+        110,
+        112
+      ],
+      "n": 1344,
+      "score": -4.701172670260648,
+      "baseline": -4.59953311894539
+    },
+    "110": {
+      "fraction": 0.012861110250498691,
+      "labels": [
+        97,
+        98,
+        100,
+        101,
+        106,
+        109,
+        112
+      ],
+      "n": 1344,
+      "score": -4.739958445114404,
+      "baseline": -4.670675123876366
+    },
+    "112": {
+      "fraction": 0.013923231860498278,
+      "labels": [
+        97,
+        98,
+        100,
+        101,
+        106,
+        109,
+        110
+      ],
+      "n": 1344,
+      "score": -4.647710098516034,
+      "baseline": -4.520303638133352
+    }
+  },
+  "inputs": {
+    "97": "fe51da38f08037bee5ae41b6ce670e33451d3dbd0c26f98634143c709a271f0a",
+    "98": "ede80179284d1f7a0a5829ea24fc50f4afc6f8e7f7e5559b112c8b85591527fc",
+    "100": "c3f5872834fccdb77ebd0a1bfffb96abebe7df8b8013c10ce1003fab27e258c9",
+    "101": "09ed56cebb55c7427df2e73df695b1d25970ffbeddedb65330e9b04787220465",
+    "106": "6684a5a1e67bc3a113769c52de03135facfcf26fe32fbc9644ca67647b4cac3d",
+    "109": "9f24875fb5c9fadb5ac8d789f6ed9b99f90904537095eed4b20ea516123cd8d9",
+    "110": "76d3a2ae33af0d5408fb40904f690aacbee3fb97c4854587a5f2565fda92310e",
+    "112": "cb4ac9e69a096279d456200afa75dc147640845c83cef9174425e6edc6a7e82f"
+  },
+  "hashes": {
+    "aacbo/__init__.py": "792479e2360e1cae61ed2f77049f1cda1ae91327789cc81d1ce054d1679e7c6b",
+    "aacbo/compact.py": "ce3923e0ca415d9911de757159ea7e91fa83771da73444ec055ac47844666924",
+    "aacbo/effects.py": "b0fc63dcc27497599cbeb8f05b9192064aa8694bb5278bb686dcc7b23fed453e",
+    "aacbo/gp.py": "ca51a52c48ba750f2668575281eb25f58f792763acde197240bb610398ba8603",
+    "aacbo/graph.py": "60fdbd0d8bd11478ae59670bc347719c3776f2c2898de163ec1445aefda97e7d",
+    "aacbo/invariance.py": "79f7a1b2c064edf4ecc8fc23463dbf19f3e2c46af9a08ca78fd99109364c2e6d",
+    "aacbo/local.py": "4e6831d6940c847574504a734f0ade3ce7490dc6f047748af5b017e65d18963d",
+    "aacbo/optimizer.py": "5b5153daf5bb5776f8c9e7d8fe41a77e1cb9413ed8103fab730b37599f8e6da9",
+    "aacbo/planning.py": "75e0a0cbe10e45cc5ff4df73f4cbc1ac606b9f044185491ef54ed4edffe5df5a",
+    "aacbo/search.py": "276968c82909989e51dbaa630b7183e5305f0d0ef9f39a555b9fdd285f7511ba",
+    "aacbo/space.py": "719c1d42703a61472ba51df5abbcfecd1501516713f79e00d5f0c42393cd1730",
+    "examples/otter.py": "abb362fa6ef54687fb3248ec7fa4db90fc603be76f94e8b09d848f0091a522c1",
+    "examples/trend_otter.py": "0972054be97721dd0a56a7789436f82fad5c6e1cb97ec5e348ab618a6a4e16c3",
+    "examples/residual_otter.py": "81a830cfb7c1de2925c8b9461c733651dbede8b9b92b1a2da3c52aa53ec42967",
+    "examples/grid_v06.py": "b84311692578301f72472910e4b33f345a00d3d70377cc0bdaeafc1351aa415b",
+    "examples/grid_v07.py": "ea87c34315910d180f21f0e9cbf112c7b023f21e93d746ee653d10bfe5472178",
+    "examples/grid_v08.py": "b4d3ad783031806fcc24831e2d23e43802c4f797300e0d991f07cdeb88e9f8be",
+    "experiments/validate_trend_pair_v012.py": "ac38df61d91756a27f412f45110e85744841266492c1371d00a56a4e1239d816",
+    "experiments/validate_mechanism_v013.py": "1456be0bc21af3b24ca7f25e701208d19832474029cd1bef824351989934bd92",
+    "experiments/validate_v011.py": "80a59d688289aa0552ec90d9965751653f23fe0c56acdd0872b4f11264c192bc",
+    "experiments/residual.py": "edefae3a56975eaf759b31a7916ec83687ba6b5e4686197eac271b708e9cd1ca",
+    "experiments/residual_fit.py": "978bcb0e5f8201db4a4d6ea68c4901779d17a6cc21986a427aa3ec9ec551ef7d",
+    "experiments/launch_v010.py": "248788ba88b2a7f21dea968a7227e6344be2181c31b6b4405603a37f4bdcbb9f",
+    "experiments/pilot_v010.py": "76cb40f203d738c6f67b5f4d345bc590c87d114280e87c091bcaf0a8c3ce47d3",
+    "experiments/route_transfer_v015.py": "644b3a095b0af0146639fb135bbc223a38169d99a0ced6bc9935b801fb0dbc3c",
+    "results/validation_v012/routes/manifest.json": "71edac80526530919e4bfc23659438826fc894ed19be4703e4f2c8ccd3d0925a",
+    "results/validation_v012/routes/97/3100.json": "2630a7d9cda9fdd4774b201085a3cc14994c477761560fed9ff3140f32ca8f28",
+    "results/validation_v012/routes/97/3101.json": "1a98dd22185356eddb448bb488ac3c8a5b373d006c161132ae615ca252d15498",
+    "results/validation_v012/routes/97/3102.json": "120cb74474eb18e9a7ac02eb353646385d6a51e9e2e251b72ffe0f7af39f3395",
+    "results/validation_v012/routes/97/3103.json": "9e327a1866352c9e866c296dc7c82f1ade31dcc0d74259ca3dd888de6b56e292",
+    "results/validation_v012/routes/97/3104.json": "e29b5489bc7ac0316a6dbb24f7467544a077fdc341b5c4d30f798cb915a4a586",
+    "results/validation_v012/routes/97/3105.json": "41ae81aeaf6fe7c9ddf702ea0445a2e5ac3c15f46c9c9abd3021b38b8aa54376",
+    "results/validation_v012/routes/97/3106.json": "62a7db326cdb7237c5637a0e13f8954d4e8c58a68432360a12ba651074107bae",
+    "results/validation_v012/routes/97/3107.json": "d74fcdfc396057de86a5a07a92f9df22659403b70c754a6cd00f023affc4e3cc",
+    "results/validation_v012/routes/97/3108.json": "22c92fb2a88e5ca1ed5f0235a2f45edd2b661ce9e164745cfab1c614b2c411b6",
+    "results/validation_v012/routes/97/3109.json": "aa8a970fa2b4ae595e2e0eb1d7db98dc8e85c988e7e1b29a32937c41c1e0efcd",
+    "results/validation_v012/routes/97/3110.json": "edcb705603113b21145f64aceb326f02230b3a891a159b1b58f4726707f4b794",
+    "results/validation_v012/routes/97/3111.json": "335f4d70b4a79951797c66bd21a6c8a8bc69c855b8a026fce34ae17090262de3",
+    "results/validation_v012/routes/97/3112.json": "5b2c620e98e9733b2cad4666d4889d6326f256f95d25fcbfa1e4a21f5263514d",
+    "results/validation_v012/routes/97/3113.json": "290493910fb2658be81f5f4ac426d39445e418c3ca24311346524fdab4974e3e",
+    "results/validation_v012/routes/97/3114.json": "cac95d56bd6880a1bbcb365ba787312fd7fe64ee19aec5d9caf0fabe6c70f064",
+    "results/validation_v012/routes/97/3115.json": "b7fb9ec8699529dbd0ce28e86076b5d80d46a08993209a16a152e0da3047c6a9",
+    "results/validation_v012/routes/97/3116.json": "3d049f5ba89b45923a3a0ffc33c40d4e495c3cc24dc704666e4438a20ef8d166",
+    "results/validation_v012/routes/97/3117.json": "7a0d83d1c84bfc36d76d56da7d118b21cd2ff516b55cd523dfe37808547bdfd0",
+    "results/validation_v012/routes/97/3118.json": "c788d14e993f6f2017429abf1ef2ba3c74d85185f9db19d3ac73b48a2580833e",
+    "results/validation_v012/routes/97/3119.json": "341838bd49b05e3435d97cc121489e9c6094b3cac378d13c9a813082c1a3f516",
+    "results/validation_v012/routes/97/3120.json": "126b59149310a9065521969ec1c67ec676e34f173b3a5019f0db96486627b7b5",
+    "results/validation_v012/routes/97/3121.json": "c6f45ce9db8e707e75a3369bb13508c197ff3bf2b842062574f4d8564c0a7de3",
+    "results/validation_v012/routes/97/3122.json": "8ac3c1db55ae4c77ea401966c626a09a82a16a828e4c9e73642eb34798eac11c",
+    "results/validation_v012/routes/97/3123.json": "5ba3f7579028e7d30cd680359680c68908c38ca6b73dce93884d069ea90aedbd",
+    "results/validation_v012/routes/98/3100.json": "24eb4f82d252bbbc330f689c6a37ce91aab25fd7ed8c25f70873c3ad0d876a14",
+    "results/validation_v012/routes/98/3101.json": "386679df68b84aab01ddf8551d6ed21394f4986e1b8568aa030ccf258b88f71e",
+    "results/validation_v012/routes/98/3102.json": "213239183d54330fcbc2013e8037e15a6ccaed7ce8ca46d005144bbf4e404f75",
+    "results/validation_v012/routes/98/3103.json": "a3046571b9da4e9f2bb7bd57f2a863860226ff95a96eaafed1f41bfb4f7b3538",
+    "results/validation_v012/routes/98/3104.json": "7eb960bcd8ad514a140120ab5f9abf85ae6d8201342cc157af813d414e9b5b7d",
+    "results/validation_v012/routes/98/3105.json": "ff0eeaf164364e15e4c18b086a03de156eace4f4a263a6c4515518c2766d6c41",
+    "results/validation_v012/routes/98/3106.json": "8b475c66f2a6085ab4b321f86c097b94a0183ce2172b9ef0524ce1c0417c5128",
+    "results/validation_v012/routes/98/3107.json": "c21d25dfc2ce573a966dc6cc6d473b335164186000ac6937b05f63abbbbd5b77",
+    "results/validation_v012/routes/98/3108.json": "1a77688a74ace7db1da2a43d3167253c99098adab24894ecf49f9687605fa3c8",
+    "results/validation_v012/routes/98/3109.json": "a49436e04f05f773893d3e2a05e438403162d01fc10c34d4e6f47aa971036e51",
+    "results/validation_v012/routes/98/3110.json": "433c8156a1a93d95dddfd63d61ab074c02db7132d915fa7d58e685617c54552a",
+    "results/validation_v012/routes/98/3111.json": "86cc2d04e3a9416e7cd6a6e4d26cf2c1566b741e9827e5979b65ca791fbec48b",
+    "results/validation_v012/routes/98/3112.json": "1b70364446db649ca2cf68204bf5f1180a89da9822ea8af53d465714d9065dec",
+    "results/validation_v012/routes/98/3113.json": "f73925097bda900d76da6f3b43db52d55fe00f9f3e5d85ffdce0a455f793f53f",
+    "results/validation_v012/routes/98/3114.json": "b9d8aadad4bea46a1d101cec2df3b371c74309dc3c625e34e782ce90f329b2e5",
+    "results/validation_v012/routes/98/3115.json": "c703d41f8d520b6748cdf66c7ef1d74619e02e65fc5c73fe198292a82b55bafd",
+    "results/validation_v012/routes/98/3116.json": "03e3a148352c3ccd53f1b04bf56f4f8e1da0193babd6e2e7ff41d88b22415e1b",
+    "results/validation_v012/routes/98/3117.json": "9b745809a88b4147ce8bbbc5a996b67db82ba5e95e2418acd56d0158e64a9d87",
+    "results/validation_v012/routes/98/3118.json": "c62a4663800c9df7d4b1d9e3ec698026d28f3e424b197046bc988d013516acfc",
+    "results/validation_v012/routes/98/3119.json": "f3737173d8ce0fb2d59b5b55bbdfdec5460598322693665013db0601a1da8ffa",
+    "results/validation_v012/routes/98/3120.json": "8c334b0d234eee68ebe78c11aa5a9827bd2b5d3dac2fe18dd02fe86f961a1221",
+    "results/validation_v012/routes/98/3121.json": "3942eadba9fbe1760204d834ed4f002f24dd823d30eae429e248b15eef078282",
+    "results/validation_v012/routes/98/3122.json": "7bd243854f165e4f9623f3e49a746d05a71243ac15db3f87dcb1de5f57c71d42",
+    "results/validation_v012/routes/98/3123.json": "55e7853dfd4042b43db98095cce56721c9daded15b9beebcf227f94777474a15",
+    "results/validation_v012/routes/100/3100.json": "5e523cc3c1735ccfe9ae631e4cd257b71a7509ddd530ce9f3c6076a684390eda",
+    "results/validation_v012/routes/100/3101.json": "0c5c8b8563b1aba52d5b9c48b4861c61fdd8f5a9e7dff2d74d02bfec57a05c04",
+    "results/validation_v012/routes/100/3102.json": "3adf70cb283456537868e05725068882e9979099279d1883af9746a0baf9507c",
+    "results/validation_v012/routes/100/3103.json": "6b59ad98bde6a5475b2f743e43b2739b1bc46c355bbec2b1d7a1e671ba1280b3",
+    "results/validation_v012/routes/100/3104.json": "8c6fb0a292f8ff4f4ddbb800abf080213cd6893d48504f3ebc89a321393c9fad",
+    "results/validation_v012/routes/100/3105.json": "7780b81b00b02979d16029140aa34d71c9b81f9da546771349940dcddbd799e5",
+    "results/validation_v012/routes/100/3106.json": "ef2eadf11edc2cf5920cbb5476b3ec50009d73eab78173471c5ae629170d7ee3",
+    "results/validation_v012/routes/100/3107.json": "b09cbe8946d732d04485ea985f5a34f2a8a79440ca69de7317f2c2252f873064",
+    "results/validation_v012/routes/100/3108.json": "e501cd6f1bc1055c776078639745cf127075730edc16113233c10b79309c1d23",
+    "results/validation_v012/routes/100/3109.json": "18b7b672da3572d0799ea5498af916208cbfe70dd03514935231944820232a2b",
+    "results/validation_v012/routes/100/3110.json": "22288469dd473b560bf9472a514c2f0dbd1b95ef9890229dad801d3cafdc50f8",
+    "results/validation_v012/routes/100/3111.json": "5d2fda3b14765e9f079df82716e320b2db14ad9f3123141c8bbe58af902b5ec7",
+    "results/validation_v012/routes/100/3112.json": "d32b745669dd3d4fbf11198590105be5492a7e513da508cb088d36eb6a5ff557",
+    "results/validation_v012/routes/100/3113.json": "475e62c2edc34b092176363acbc9692571e3c5abd3fb7ebb28c35b424c3415b9",
+    "results/validation_v012/routes/100/3114.json": "fba62ecb922c8eca613644381ff55a77ccd9f5c5b484e746cc954ecb4881af6f",
+    "results/validation_v012/routes/100/3115.json": "7e8f0b659bdf3d175f09ef7d53d8378fecae8b6860f318a429f6baaf3759f498",
+    "results/validation_v012/routes/100/3116.json": "12259c84607e490cfa0bec2f1a71cc15cb6e4904034a3b6a25e4fbf41068ac10",
+    "results/validation_v012/routes/100/3117.json": "6e8d33d4c89d62977b6f5f168042e10a943473d7ea3efa9e8ba366a14ebfa562",
+    "results/validation_v012/routes/100/3118.json": "7d6b7430a0956471114d844751a8a58dab2f13f0ce43b7ca5595c76364f2d4ec",
+    "results/validation_v012/routes/100/3119.json": "13d8b057c9f2928809276d383588aadbcef5e75f98f16c28aa3dd63b5964e0ef",
+    "results/validation_v012/routes/100/3120.json": "4b22fb98b8f120d39f5c8c7709e1d0c2a0443e378a86c769286ff1342c2181ea",
+    "results/validation_v012/routes/100/3121.json": "1b4baddeb4bb7e01e9e1aad8996edce21e1c048fb1d7b5266f2192e59233f39f",
+    "results/validation_v012/routes/100/3122.json": "f70e90650123e7c3d77f3de21d961e7612a632d1c8d3bb3a4054317326d8d2d1",
+    "results/validation_v012/routes/100/3123.json": "d5dd0f049f3c4d36142b204b7762e641bfa3485a524f4cfd101041ddc48b89e0",
+    "results/validation_v012/routes/101/3100.json": "c1dd08248259208ea294676a09b70ac0c9d6fb779ce298e151586745536b9691",
+    "results/validation_v012/routes/101/3101.json": "2f071b18e8477a0c373336367c82b1ee5030ce1280bbbc669278b1b04719dd04",
+    "results/validation_v012/routes/101/3102.json": "42b148c1edf4de0929bc1e13e4adaa1c7920b024994a6ac0a70e7fc263e132ec",
+    "results/validation_v012/routes/101/3103.json": "33c359fee548734d30b949c8132ce985eb39debefd39cf083bb2c36c63009254",
+    "results/validation_v012/routes/101/3104.json": "af12259ffe038c9da146b29fbac547b4669bdb3b57788bb3661c5673da601e54",
+    "results/validation_v012/routes/101/3105.json": "d7073b4cbcc3aac9556dc53c4ae6ea84e4d35ae5f6d25d0be437aa1bb5113fc6",
+    "results/validation_v012/routes/101/3106.json": "ae3007054764eea80518c85ebc3f34e76bb842e199c453c475048b0d4322603b",
+    "results/validation_v012/routes/101/3107.json": "822cc529f7ba53d63130543a6d2aeb15d353b40ca7a4a2bf18872dd7c8035d15",
+    "results/validation_v012/routes/101/3108.json": "809da03881744964ca76ac98a25d184df6256d783242ae0c01339a36f4771dc2",
+    "results/validation_v012/routes/101/3109.json": "707fa8400ea4b453ad0243df5812b17dc622af93f1b57d6112d46be169964138",
+    "results/validation_v012/routes/101/3110.json": "f3b55d62cb0c1cf27913dfdde380e4cfe58335f7939c0ebd48af97d8dc13632a",
+    "results/validation_v012/routes/101/3111.json": "9538fc28177eef825ee662037016711b661837276c33450031c69157875f18e3",
+    "results/validation_v012/routes/101/3112.json": "d05527601329a07c0d7936cdc79486d00199e18e9ad9c4c7ea5d31e0a24681cd",
+    "results/validation_v012/routes/101/3113.json": "7519310e0c4bf6c489f49b98fcaae67253e98577d7d8e102ba03d633d41979ec",
+    "results/validation_v012/routes/101/3114.json": "9edfb1081ecc7588a366939cbbfc83f0929a9a6355f422616536d71c0476513e",
+    "results/validation_v012/routes/101/3115.json": "694088b432ede5dab1a8086ee2faea9d48d7866060a6c3ac8ad58f8d0cf876ab",
+    "results/validation_v012/routes/101/3116.json": "1a8a6eb28deec8694e75f8a4bf1a147e9831e993265225dd1c907d3ff3f5728b",
+    "results/validation_v012/routes/101/3117.json": "a5fc3d17f0222ae8382f5bb7d240699920d04b864a390df28ffa5675e5bd1894",
+    "results/validation_v012/routes/101/3118.json": "5f38e78dbfe8e50342f4f6f21d1e30af6c3c26d113d36a86a0e22553afcdee3c",
+    "results/validation_v012/routes/101/3119.json": "dfa12cc077cf4f02bb1defb2f97283879c04d837d863478578a20cfcf1d29d13",
+    "results/validation_v012/routes/101/3120.json": "572597cf5d138cd8df211da407332e661a767f3dfe9858cbe1ca111e3927e703",
+    "results/validation_v012/routes/101/3121.json": "4aff2ec4f6494f071781378382bf346c8ef77fded9acbce56d0b570eef34807c",
+    "results/validation_v012/routes/101/3122.json": "2b496556d0e59b7110cf65cfc4f7d5f99fd8168099e2b5fb76dc166024ca6496",
+    "results/validation_v012/routes/101/3123.json": "01e94ee925c12d2ad751a2b704f507049e690bedb437c6a5bd9ee369aa6787f8",
+    "results/validation_v012/routes/106/3100.json": "0db0037d50db4d06031b1d9fe06451941e388825111b84d8809ce190f27fdc17",
+    "results/validation_v012/routes/106/3101.json": "3375e051c7d9784ebaf1ec8af323220a8f3863df51dac8f43e9f8c3eea4579c2",
+    "results/validation_v012/routes/106/3102.json": "db029c9b0019d93eaebc0c564864f0756af1e1817d57527a36f1cba322859278",
+    "results/validation_v012/routes/106/3103.json": "471abf01d373cb121287bb63c9c85f18d2f14e27bbe571e2579e82e77a97ac5a",
+    "results/validation_v012/routes/106/3104.json": "de9b99fa78398e8121f697b1b186f36d837e2d9ba614223e37eb7ce8b9eafea1",
+    "results/validation_v012/routes/106/3105.json": "80dc7b4c06841ebb1b9961a16da5a5e11dcb72064b07a28f475025ea8ab220fe",
+    "results/validation_v012/routes/106/3106.json": "e1ae80f6df1f33dda71e16cf3bd111086ffce27d3ee81f62f3474b55b7a6c8bc",
+    "results/validation_v012/routes/106/3107.json": "471c1535b737a2caec145660e8cf378542fa355c4ea654305be18139cc6ffe5d",
+    "results/validation_v012/routes/106/3108.json": "32698be92db57fedf646b0e2d6aa710bf30600297b9e42b917843bc9d9ce5ba4",
+    "results/validation_v012/routes/106/3109.json": "590f7ff411bc80aa2ac6e286ee131d4a1ac90e7aee253b87a2ca050b4be7068e",
+    "results/validation_v012/routes/106/3110.json": "adca5711005dba1cdda0244d79dfffaba99d41ec1225689fa34de3daeadabb1d",
+    "results/validation_v012/routes/106/3111.json": "728b7e82395fcd527136aac1212f9576dfe2b3cbe6c071504e588561de13195a",
+    "results/validation_v012/routes/106/3112.json": "94900ff34be53ca718e7fbfa6ea31a2d5253923ab0bd40897a40eeaece2342dd",
+    "results/validation_v012/routes/106/3113.json": "45f0c972af8beab51f282eb867ec594ad3ebffde695ff4bec194ed2525bbfacc",
+    "results/validation_v012/routes/106/3114.json": "30c4192ee077bee60bd175da2a5e99b6b22c75d7fe8ae3a032f46abcb621b7f5",
+    "results/validation_v012/routes/106/3115.json": "687a22fd597fc939d2fd58ef0e14762b13f7b36cf932b454cce9bfa0dfbd7371",
+    "results/validation_v012/routes/106/3116.json": "3cce956842a0c04516f6cbbb44b704eab8c7d3522ac4bdc7a58d680630f8e148",
+    "results/validation_v012/routes/106/3117.json": "c3d75f4add3ed8396187087327233853b08b72f05c5d96101f14eb8c6366800b",
+    "results/validation_v012/routes/106/3118.json": "0bc950fca1c87995ff86ff8dec202bccaebc9c731f8f8c46a4429a71cb0646a7",
+    "results/validation_v012/routes/106/3119.json": "de46b61795134df84158e8bc8c3f62ddb3ef48c9eff58b5601d4a47223556c6d",
+    "results/validation_v012/routes/106/3120.json": "5ca1a80c1bf1cdbc3d38db8de67eeadd96900c40af1afa610cf3869f85e59c7a",
+    "results/validation_v012/routes/106/3121.json": "5af8bd6fe995df6db25908fc836371a1051bd5880359104570b3bca952d3aebb",
+    "results/validation_v012/routes/106/3122.json": "6381cd92c1626e1c9d26532653e8ba2a4739ad4a52ca0a5cbf24d8b8ddd54a8f",
+    "results/validation_v012/routes/106/3123.json": "e0e1bbf09b3bad03869c7b124d7ad5c3216c131de3913ddf83028b66e5dd803b",
+    "results/validation_v012/routes/109/3100.json": "02199b0cb6519495a98b62165e300e2f7ea2bf3828634b1c5d6a7db27ecd1816",
+    "results/validation_v012/routes/109/3101.json": "4bc7ed355f75bdb9674c8724c8a3ea07932ceff34a40f10874febf0155378f61",
+    "results/validation_v012/routes/109/3102.json": "1d1549b3e933aad6f858c6381b8d28d68d35e6b8c1d95ac50d7ef4566e192e7d",
+    "results/validation_v012/routes/109/3103.json": "5595517bf5938893a21f103681e59ad04ab22681d7f923140ac95171a3f3e767",
+    "results/validation_v012/routes/109/3104.json": "807000c6ff7af2daf631e3ffebc89b0cdfdd1543769bc458c5c0111aaf630db4",
+    "results/validation_v012/routes/109/3105.json": "bae324103e5edc6016a6bdc3746d19890349d4955de612dbc10cd2831b3e2f31",
+    "results/validation_v012/routes/109/3106.json": "015ad4363ff6023c9ebc04b6d13aa4e777122c83f37b9aaac283986e5cddc9b5",
+    "results/validation_v012/routes/109/3107.json": "72d334e4979d59ac3422f8f29980ebc22495a3709887776bd1265436e6219737",
+    "results/validation_v012/routes/109/3108.json": "ffb34129c00f8c39e6090e52c27d121045c03b94884c8106df087b088efa2ddd",
+    "results/validation_v012/routes/109/3109.json": "f225b6d34d599572894398d550950f8ccdb16bed29c8b2e96139d3ec954cd35e",
+    "results/validation_v012/routes/109/3110.json": "ce700e38436aa0d08af1c5a4e75548d6a2be8a2bbaec1a09d2e8eaefbda2f26f",
+    "results/validation_v012/routes/109/3111.json": "5cbe631b21553e1391a56d96c97cdf910580fe15a854448a04c1f53d378bc57f",
+    "results/validation_v012/routes/109/3112.json": "7b6cebd16eaa7815cdb59389d685a4dbcd298f364056585636ba6a9ec4aec0df",
+    "results/validation_v012/routes/109/3113.json": "e1366121912c71ba6797acbaa9975c4a33dc0a41e42f334da5662b93134e34b6",
+    "results/validation_v012/routes/109/3114.json": "86d6aa456d8b069baff480cea34f3ce7b06c5714a889e4ca48c752014d879c50",
+    "results/validation_v012/routes/109/3115.json": "47a8c8eb87d0f520e886507696f9de111b539ce6812c8d44256f97dfd0b7bd94",
+    "results/validation_v012/routes/109/3116.json": "00b16ed46fe69e29aa5c5e372d31520645925f842e8bf87edc6186f8f5af2d5f",
+    "results/validation_v012/routes/109/3117.json": "7f75a6141e785734c90e90d42fdcf9702b50ed1b5d47f01e414ba4fa15c77c92",
+    "results/validation_v012/routes/109/3118.json": "122d45ed72973d5d3826cafceefd27ba780464a236129d9d05a7d0e0350ad305",
+    "results/validation_v012/routes/109/3119.json": "dffa89070743931c1a46a3d88a77aa2d9ba6ab93abc4177bad0953c0ed4bcd5d",
+    "results/validation_v012/routes/109/3120.json": "0aeb23b6e204783ca6fcfbbd82c1df6d558e587b20b5012924c53e4b3d2bade8",
+    "results/validation_v012/routes/109/3121.json": "f80c705784263faca8576f625afa055367f8b5a3ccc8be2e4576a0a34dde16b7",
+    "results/validation_v012/routes/109/3122.json": "002cc5b943ea1854e24b1681388d97a329e33d0ea68b7b218cb15e55dc12f92a",
+    "results/validation_v012/routes/109/3123.json": "8fb0d95f12f23019c98df584d30a418ecc98f1df7771d98591f83ffb9e555af8",
+    "results/validation_v012/routes/110/3100.json": "156d76138b8fddd3e07a9cd143d93ce77012d41c638ced752e778305a53c1b4f",
+    "results/validation_v012/routes/110/3101.json": "cdcf7ed958561b90d558168dd98f9e3237a13a90f8dc1a150c9347e1876dc787",
+    "results/validation_v012/routes/110/3102.json": "bf758b8da750c7032d9b575014e5ea9b3733493e50ada03921dbb40a8a47312f",
+    "results/validation_v012/routes/110/3103.json": "474666d18d413e5e7006d947ca3b7665ec9d4923c7d6fabab0dc2cc3b8aec0dc",
+    "results/validation_v012/routes/110/3104.json": "8faa6ea44ae5a55fc503843ee97b3d9ddf583086d3f19b17a6333c9130426cbe",
+    "results/validation_v012/routes/110/3105.json": "61fc964a70d4e73887e840f4b545081e3b445973d8c1434fabd1520c0090e59e",
+    "results/validation_v012/routes/110/3106.json": "8001c8fcbbdc59accc03d7efe2a67551f839fe4b7791da27fa3fb63129e07519",
+    "results/validation_v012/routes/110/3107.json": "48a2363a134ce3f41ae83ec86306d7ae83b4e9d581ea5c08ce21d025519fd7b0",
+    "results/validation_v012/routes/110/3108.json": "fb50edc32ecdd7fefa32b4fede9674b4109866fb3058ee223f619429b2fd0fea",
+    "results/validation_v012/routes/110/3109.json": "886f5a119d1d83a8b301f3bd30af80a0434d11f18099c3e49f46879d99131e2a",
+    "results/validation_v012/routes/110/3110.json": "dd752b0551babe6efe34ff64ecc8ff01c9d7daeab1846a45d581118d18f72be2",
+    "results/validation_v012/routes/110/3111.json": "8bb0d344831dca49364ec22abf09745364d52fe1f828f7c817b26c949a4ea32c",
+    "results/validation_v012/routes/110/3112.json": "69a2f97084900d4f9c8bd6429d9ae2a3ceff6b7f58dd9cfdb649f318befb9f7a",
+    "results/validation_v012/routes/110/3113.json": "ac8e0dc0f19e8613e48467e68104f4c60a3013ba728ec11f66f859f8439a50cf",
+    "results/validation_v012/routes/110/3114.json": "e34dace366e530ed1733c7f74e2cd3de87ed2bb16dbd430022c3545de54b77e9",
+    "results/validation_v012/routes/110/3115.json": "2d7ae5afaf0ab58b294967ad9683b0e75b80da68a914eeabe4c59b7e885a8e10",
+    "results/validation_v012/routes/110/3116.json": "30dbb4347cb1d2d9e0d38ff94333d972f3d21428cf54d63329cb9e19da4c40fc",
+    "results/validation_v012/routes/110/3117.json": "d69125da2740b06cd3f82a1e7519350d80a42dbacc5c1c14eced9164ba31e840",
+    "results/validation_v012/routes/110/3118.json": "de04e31fd19563d7666715bae029e64395fadf0166ddad8c71e5cba2b6d99a95",
+    "results/validation_v012/routes/110/3119.json": "c27259a0d60c48b33fd3c162157d5cfa1f5c2511d7e7c62c592bfc5546134271",
+    "results/validation_v012/routes/110/3120.json": "f834b4a02a0cfd8f314eb626afc0a08ce22aa9a2c1fdd48893fb7f5078a5bc8b",
+    "results/validation_v012/routes/110/3121.json": "c82e39e34ef15424cee2082798565ad1470872f921829b8c8a21fa93c4cfd221",
+    "results/validation_v012/routes/110/3122.json": "4eaf0f28fa3fcd6d760a3d91d62dfb1a5ab0e7aed4e6993adb2c302e3006d29d",
+    "results/validation_v012/routes/110/3123.json": "865fe5e47edf82c0ba7f54f1d45663271d168f924ac73ebb8946697bb59d1bd8",
+    "results/validation_v012/routes/112/3100.json": "52121ef22fce58e82213383709c3e633116e018861d2adc6b408fdb78eea6d4c",
+    "results/validation_v012/routes/112/3101.json": "9c3f3c7232dd003d942a09110a8e0900e937168980353f2a560c5ce3adccc526",
+    "results/validation_v012/routes/112/3102.json": "72e15fae793756d12b51351a10fbd4cc3f19a746d7b74606efe5d4104a6e98ef",
+    "results/validation_v012/routes/112/3103.json": "a644491185d64f3b481cd0e918309ce4d79b853226572b8daf409a660e7e9f3d",
+    "results/validation_v012/routes/112/3104.json": "a79809b8aca68ae3a875568faf2a5e3a38f3bfa1049b63e1a7a74fc8bc522ea1",
+    "results/validation_v012/routes/112/3105.json": "75ac3f9796c5ddf925dcb374eb6e503b3a11986c8509c40cbd86bb16620328b4",
+    "results/validation_v012/routes/112/3106.json": "7709c8ea9a364c325b0097ff80044a9e13ac39dcae0d230ae10f93fe4dd5c471",
+    "results/validation_v012/routes/112/3107.json": "0a65a419bb81c6a3c7fd6231dee965312a028dd342a337c6f121caf29001486b",
+    "results/validation_v012/routes/112/3108.json": "ada80670e5598247e4d9dcf62ef479dd89ea28663b461fe18e95da6690972435",
+    "results/validation_v012/routes/112/3109.json": "718de711fd8ff7f289637297f713a1d6b5e8ac037f9178ce3f4a363d48b52b6e",
+    "results/validation_v012/routes/112/3110.json": "af48a459fb8486097685e677731ecd558da30892a23ee4b5d67e04004e19440e",
+    "results/validation_v012/routes/112/3111.json": "1c8d13ae636447ba9868fd3d37a504d71e4bedf4a74dd6f8032926e4811a4be2",
+    "results/validation_v012/routes/112/3112.json": "bb25b4ae65da742003fd9a63b483858ce1864492bf38a6a94a1c7d56d4db99a1",
+    "results/validation_v012/routes/112/3113.json": "22bf8a1aed8ac938a34b63cf46d824790a47936b15b475836fee946da3306886",
+    "results/validation_v012/routes/112/3114.json": "c18e57f9002461e940719517b679c31870276d730f8f68496e1457cae7ec1eb1",
+    "results/validation_v012/routes/112/3115.json": "ef9a5d00ce58068a0571a8673c46f2aabfd7938e19c0e2b90051efd9d5fee149",
+    "results/validation_v012/routes/112/3116.json": "13f1e91723aacfac22d0c05c475c8dd2bc775bf25519276b5ca1b17003b9ac4b",
+    "results/validation_v012/routes/112/3117.json": "bd0f4cdd60f73a7405da24e4d6509e93456fc4c17c856567151f2de84618d600",
+    "results/validation_v012/routes/112/3118.json": "a4d50bab81818b689e057259b8469aaf193df62153ee3834939a2cc3c7fe4117",
+    "results/validation_v012/routes/112/3119.json": "2bf7d70693f055d4b27e285fa36500cccec6bf6f0b7b3c45d9f4d19e993c2392",
+    "results/validation_v012/routes/112/3120.json": "c17d2976bc2660bac021bb20b8151c67ac6d4d6dfceb87c070794bfc14d0066a",
+    "results/validation_v012/routes/112/3121.json": "becd0c02bc908aab5c5636a8137e62ef8817db5cec7af4336791b937d78469be",
+    "results/validation_v012/routes/112/3122.json": "a340e26be6f37022d8c537a6175f7674bef04d4bd09e07230ee001c999ad883f",
+    "results/validation_v012/routes/112/3123.json": "e60cbd4ce88049b4ae7710c610cdb36af8ca45d53f6f7c43692aa569b3ab06a5"
+  }
+}

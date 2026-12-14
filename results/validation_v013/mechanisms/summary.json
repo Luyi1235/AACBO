@@ -1,0 +1,1000 @@
+{
+  "n_tasks": 7,
+  "n_seeds": 24,
+  "n_blocks": 168,
+  "n_trajectories": 840,
+  "primary": "first evaluation within 0.5% of the feasible grid optimum",
+  "methods": {
+    "shared_cv": {
+      "first005": 4.410714285714286,
+      "hit6": 143,
+      "hit12": 158,
+      "first_feasible_mean": 1.0416666666666667,
+      "first_feasible_hits": 168,
+      "first_feasible6": 168,
+      "exact_hits": 115,
+      "exact_mean": 7.916666666666667,
+      "mean_final_regret": 0.14879989137723557,
+      "no_feasible": 0,
+      "mean_feasible_evaluations": 10.636904761904763,
+      "mean_selection_s": 0.11251292976348418,
+      "per_task": {
+        "shared_control": {
+          "first005": 3.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "parasite_drag": {
+          "first005": 3.875,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 21,
+          "hit12": 24,
+          "exact_hits": 15,
+          "mean_final_regret": 0.030504500852959637
+        },
+        "induced_drag": {
+          "first005": 5.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 19,
+          "exact_hits": 12,
+          "mean_final_regret": 0.4968847430151844
+        },
+        "climb_power": {
+          "first005": 6.416666666666667,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 12,
+          "hit12": 24,
+          "exact_hits": 22,
+          "mean_final_regret": 0.008503086055500356
+        },
+        "propulsor_rolloff": {
+          "first005": 3.4583333333333335,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 17,
+          "mean_final_regret": 0.023725722885635275
+        },
+        "local_efficiency": {
+          "first005": 3.375,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 14,
+          "mean_final_regret": 0.0392648793372589
+        },
+        "mixed_mechanisms": {
+          "first005": 5.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 19,
+          "exact_hits": 11,
+          "mean_final_regret": 0.44271630749411034
+        }
+      },
+      "delta_vs_private": {
+        "mean": 0.017857142857142856,
+        "ci95": [
+          -0.36904761904761907,
+          0.4464285714285714
+        ],
+        "slower": 0.11904761904761904,
+        "faster": 0.11904761904761904,
+        "tied": 0.7619047619047619
+      },
+      "slower_than_private": [
+        [
+          "parasite_drag",
+          3100
+        ],
+        [
+          "parasite_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3100
+        ],
+        [
+          "induced_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3120
+        ],
+        [
+          "induced_drag",
+          3121
+        ],
+        [
+          "induced_drag",
+          3122
+        ],
+        [
+          "climb_power",
+          3104
+        ],
+        [
+          "climb_power",
+          3105
+        ],
+        [
+          "climb_power",
+          3109
+        ],
+        [
+          "climb_power",
+          3113
+        ],
+        [
+          "climb_power",
+          3115
+        ],
+        [
+          "climb_power",
+          3120
+        ],
+        [
+          "climb_power",
+          3121
+        ],
+        [
+          "climb_power",
+          3122
+        ],
+        [
+          "mixed_mechanisms",
+          3100
+        ],
+        [
+          "mixed_mechanisms",
+          3110
+        ],
+        [
+          "mixed_mechanisms",
+          3120
+        ],
+        [
+          "mixed_mechanisms",
+          3121
+        ],
+        [
+          "mixed_mechanisms",
+          3122
+        ]
+      ],
+      "slower_than_private_rate": 0.11904761904761904,
+      "worse_final_regret_than_private": [
+        [
+          "parasite_drag",
+          3101
+        ],
+        [
+          "parasite_drag",
+          3103
+        ],
+        [
+          "parasite_drag",
+          3106
+        ],
+        [
+          "parasite_drag",
+          3108
+        ],
+        [
+          "parasite_drag",
+          3112
+        ],
+        [
+          "parasite_drag",
+          3117
+        ],
+        [
+          "parasite_drag",
+          3120
+        ],
+        [
+          "parasite_drag",
+          3122
+        ],
+        [
+          "parasite_drag",
+          3123
+        ],
+        [
+          "induced_drag",
+          3100
+        ],
+        [
+          "induced_drag",
+          3101
+        ],
+        [
+          "induced_drag",
+          3103
+        ],
+        [
+          "induced_drag",
+          3106
+        ],
+        [
+          "induced_drag",
+          3108
+        ],
+        [
+          "induced_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3112
+        ],
+        [
+          "induced_drag",
+          3117
+        ],
+        [
+          "induced_drag",
+          3120
+        ],
+        [
+          "induced_drag",
+          3121
+        ],
+        [
+          "induced_drag",
+          3122
+        ],
+        [
+          "induced_drag",
+          3123
+        ],
+        [
+          "climb_power",
+          3107
+        ],
+        [
+          "propulsor_rolloff",
+          3101
+        ],
+        [
+          "propulsor_rolloff",
+          3103
+        ],
+        [
+          "propulsor_rolloff",
+          3106
+        ],
+        [
+          "propulsor_rolloff",
+          3108
+        ],
+        [
+          "propulsor_rolloff",
+          3112
+        ],
+        [
+          "propulsor_rolloff",
+          3117
+        ],
+        [
+          "propulsor_rolloff",
+          3123
+        ],
+        [
+          "local_efficiency",
+          3100
+        ],
+        [
+          "local_efficiency",
+          3101
+        ],
+        [
+          "local_efficiency",
+          3103
+        ],
+        [
+          "local_efficiency",
+          3106
+        ],
+        [
+          "local_efficiency",
+          3107
+        ],
+        [
+          "local_efficiency",
+          3112
+        ],
+        [
+          "local_efficiency",
+          3114
+        ],
+        [
+          "local_efficiency",
+          3120
+        ],
+        [
+          "local_efficiency",
+          3122
+        ],
+        [
+          "local_efficiency",
+          3123
+        ],
+        [
+          "mixed_mechanisms",
+          3100
+        ],
+        [
+          "mixed_mechanisms",
+          3101
+        ],
+        [
+          "mixed_mechanisms",
+          3103
+        ],
+        [
+          "mixed_mechanisms",
+          3106
+        ],
+        [
+          "mixed_mechanisms",
+          3108
+        ],
+        [
+          "mixed_mechanisms",
+          3110
+        ],
+        [
+          "mixed_mechanisms",
+          3112
+        ],
+        [
+          "mixed_mechanisms",
+          3114
+        ],
+        [
+          "mixed_mechanisms",
+          3117
+        ],
+        [
+          "mixed_mechanisms",
+          3120
+        ],
+        [
+          "mixed_mechanisms",
+          3121
+        ],
+        [
+          "mixed_mechanisms",
+          3122
+        ],
+        [
+          "mixed_mechanisms",
+          3123
+        ]
+      ]
+    },
+    "private_cv": {
+      "first005": 4.392857142857143,
+      "hit6": 141,
+      "hit12": 158,
+      "first_feasible_mean": 1.0416666666666667,
+      "first_feasible_hits": 168,
+      "first_feasible6": 168,
+      "exact_hits": 157,
+      "exact_mean": 8.267857142857142,
+      "mean_final_regret": 0.05289500516912276,
+      "no_feasible": 0,
+      "mean_feasible_evaluations": 10.476190476190476,
+      "mean_selection_s": 0.11154389464319961,
+      "per_task": {
+        "shared_control": {
+          "first005": 3.2916666666666665,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "parasite_drag": {
+          "first005": 3.875,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 21,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "induced_drag": {
+          "first005": 3.875,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 21,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "climb_power": {
+          "first005": 8.666666666666666,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 9,
+          "hit12": 14,
+          "exact_hits": 13,
+          "mean_final_regret": 0.3702650361838593
+        },
+        "propulsor_rolloff": {
+          "first005": 3.75,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 21,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "local_efficiency": {
+          "first005": 3.4166666666666665,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "mixed_mechanisms": {
+          "first005": 3.875,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 21,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        }
+      },
+      "delta_vs_shared": {
+        "mean": -0.017857142857142856,
+        "ci95": [
+          -0.4464285714285714,
+          0.36904761904761907
+        ],
+        "slower": 0.11904761904761904,
+        "faster": 0.11904761904761904,
+        "tied": 0.7619047619047619
+      },
+      "slower_than_private": [],
+      "slower_than_private_rate": 0.0,
+      "worse_final_regret_than_private": []
+    },
+    "four_hypothesis": {
+      "first005": 4.279761904761905,
+      "hit6": 149,
+      "hit12": 161,
+      "first_feasible_mean": 1.0416666666666667,
+      "first_feasible_hits": 168,
+      "first_feasible6": 168,
+      "exact_hits": 159,
+      "exact_mean": 6.916666666666667,
+      "mean_final_regret": 0.037825507572878066,
+      "no_feasible": 0,
+      "mean_feasible_evaluations": 10.55952380952381,
+      "mean_selection_s": 0.1148283303562147,
+      "per_task": {
+        "shared_control": {
+          "first005": 3.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "parasite_drag": {
+          "first005": 3.875,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 22,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "induced_drag": {
+          "first005": 4.333333333333333,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "climb_power": {
+          "first005": 7.375,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 17,
+          "hit12": 17,
+          "exact_hits": 17,
+          "mean_final_regret": 0.2562094452092764
+        },
+        "propulsor_rolloff": {
+          "first005": 3.4583333333333335,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "local_efficiency": {
+          "first005": 3.375,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 22,
+          "mean_final_regret": 0.008569107800870057
+        },
+        "mixed_mechanisms": {
+          "first005": 4.291666666666667,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        }
+      },
+      "delta_vs_shared": {
+        "mean": -0.13095238095238096,
+        "ci95": [
+          -0.4761904761904762,
+          0.1964285714285714
+        ],
+        "slower": 0.047619047619047616,
+        "faster": 0.11904761904761904,
+        "tied": 0.8333333333333334
+      },
+      "delta_vs_private": {
+        "mean": -0.1130952380952381,
+        "ci95": [
+          -0.3928571428571428,
+          0.16666666666666666
+        ],
+        "slower": 0.09523809523809523,
+        "faster": 0.10119047619047619,
+        "tied": 0.8035714285714286
+      },
+      "slower_than_private": [
+        [
+          "parasite_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3100
+        ],
+        [
+          "induced_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3120
+        ],
+        [
+          "induced_drag",
+          3122
+        ],
+        [
+          "climb_power",
+          3106
+        ],
+        [
+          "climb_power",
+          3113
+        ],
+        [
+          "climb_power",
+          3114
+        ],
+        [
+          "climb_power",
+          3120
+        ],
+        [
+          "climb_power",
+          3121
+        ],
+        [
+          "climb_power",
+          3122
+        ],
+        [
+          "mixed_mechanisms",
+          3100
+        ],
+        [
+          "mixed_mechanisms",
+          3110
+        ],
+        [
+          "mixed_mechanisms",
+          3120
+        ],
+        [
+          "mixed_mechanisms",
+          3121
+        ],
+        [
+          "mixed_mechanisms",
+          3122
+        ]
+      ],
+      "slower_than_private_rate": 0.09523809523809523,
+      "worse_final_regret_than_private": [
+        [
+          "climb_power",
+          3106
+        ],
+        [
+          "climb_power",
+          3113
+        ],
+        [
+          "climb_power",
+          3114
+        ],
+        [
+          "local_efficiency",
+          3104
+        ],
+        [
+          "local_efficiency",
+          3115
+        ]
+      ]
+    },
+    "trend_pair": {
+      "first005": 4.267857142857143,
+      "hit6": 150,
+      "hit12": 161,
+      "first_feasible_mean": 1.0416666666666667,
+      "first_feasible_hits": 168,
+      "first_feasible6": 168,
+      "exact_hits": 159,
+      "exact_mean": 6.7023809523809526,
+      "mean_final_regret": 0.037825507572878066,
+      "no_feasible": 0,
+      "mean_feasible_evaluations": 10.56547619047619,
+      "mean_selection_s": 0.1128621375021231,
+      "per_task": {
+        "shared_control": {
+          "first005": 3.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "parasite_drag": {
+          "first005": 3.8333333333333335,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 22,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "induced_drag": {
+          "first005": 4.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 20,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "climb_power": {
+          "first005": 7.375,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 17,
+          "hit12": 17,
+          "exact_hits": 17,
+          "mean_final_regret": 0.2562094452092764
+        },
+        "propulsor_rolloff": {
+          "first005": 3.4583333333333335,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "local_efficiency": {
+          "first005": 3.375,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 22,
+          "mean_final_regret": 0.008569107800870057
+        },
+        "mixed_mechanisms": {
+          "first005": 4.333333333333333,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        }
+      },
+      "delta_vs_shared": {
+        "mean": -0.14285714285714285,
+        "ci95": [
+          -0.5059523809523809,
+          0.20238095238095236
+        ],
+        "slower": 0.041666666666666664,
+        "faster": 0.125,
+        "tied": 0.8333333333333334
+      },
+      "delta_vs_private": {
+        "mean": -0.125,
+        "ci95": [
+          -0.33943452380952366,
+          0.10119047619047618
+        ],
+        "slower": 0.07142857142857142,
+        "faster": 0.10119047619047619,
+        "tied": 0.8273809523809523
+      },
+      "slower_than_private": [
+        [
+          "parasite_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3120
+        ],
+        [
+          "induced_drag",
+          3122
+        ],
+        [
+          "climb_power",
+          3114
+        ],
+        [
+          "climb_power",
+          3120
+        ],
+        [
+          "climb_power",
+          3121
+        ],
+        [
+          "climb_power",
+          3122
+        ],
+        [
+          "mixed_mechanisms",
+          3100
+        ],
+        [
+          "mixed_mechanisms",
+          3110
+        ],
+        [
+          "mixed_mechanisms",
+          3120
+        ],
+        [
+          "mixed_mechanisms",
+          3122
+        ]
+      ],
+      "slower_than_private_rate": 0.07142857142857142,
+      "worse_final_regret_than_private": [
+        [
+          "climb_power",
+          3114
+        ],
+        [
+          "local_efficiency",
+          3102
+        ],
+        [
+          "local_efficiency",
+          3104
+        ]
+      ]
+    },
+    "binary": {
+      "first005": 4.220238095238095,
+      "hit6": 143,
+      "hit12": 165,
+      "first_feasible_mean": 1.0416666666666667,
+      "first_feasible_hits": 168,
+      "first_feasible6": 168,
+      "exact_hits": 158,
+      "exact_mean": 7.511904761904762,
+      "mean_final_regret": 0.02826091142288241,
+      "no_feasible": 0,
+      "mean_feasible_evaluations": 10.31547619047619,
+      "mean_selection_s": 0.1124541494012062,
+      "per_task": {
+        "shared_control": {
+          "first005": 3.25,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "parasite_drag": {
+          "first005": 4.041666666666667,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 20,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "induced_drag": {
+          "first005": 4.583333333333333,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 23,
+          "exact_hits": 23,
+          "mean_final_regret": 0.09463180402590983
+        },
+        "climb_power": {
+          "first005": 6.75,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 13,
+          "hit12": 22,
+          "exact_hits": 22,
+          "mean_final_regret": 0.07320269863122182
+        },
+        "propulsor_rolloff": {
+          "first005": 3.4583333333333335,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        },
+        "local_efficiency": {
+          "first005": 3.375,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 24,
+          "hit12": 24,
+          "exact_hits": 17,
+          "mean_final_regret": 0.0299918773030452
+        },
+        "mixed_mechanisms": {
+          "first005": 4.083333333333333,
+          "first_feasible": 1.0416666666666667,
+          "hit6": 19,
+          "hit12": 24,
+          "exact_hits": 24,
+          "mean_final_regret": 0.0
+        }
+      },
+      "delta_vs_shared": {
+        "mean": -0.19047619047619047,
+        "ci95": [
+          -0.5119047619047619,
+          0.09523809523809523
+        ],
+        "slower": 0.06547619047619048,
+        "faster": 0.08333333333333333,
+        "tied": 0.8511904761904762
+      },
+      "delta_vs_private": {
+        "mean": -0.17261904761904762,
+        "ci95": [
+          -0.4047619047619048,
+          0.059523809523809514
+        ],
+        "slower": 0.08928571428571429,
+        "faster": 0.10714285714285714,
+        "tied": 0.8035714285714286
+      },
+      "slower_than_private": [
+        [
+          "parasite_drag",
+          3100
+        ],
+        [
+          "parasite_drag",
+          3110
+        ],
+        [
+          "parasite_drag",
+          3121
+        ],
+        [
+          "induced_drag",
+          3100
+        ],
+        [
+          "induced_drag",
+          3110
+        ],
+        [
+          "induced_drag",
+          3120
+        ],
+        [
+          "induced_drag",
+          3121
+        ],
+        [
+          "induced_drag",
+          3122
+        ],
+        [
+          "climb_power",
+          3106
+        ],
+        [
+          "climb_power",
+          3109
+        ],
+        [
+          "climb_power",
+          3113
+        ],
+        [
+          "climb_power",
+          3114
+        ],
+        [
+          "climb_power",
+          3115
+        ],
+        [
+          "mixed_mechanisms",
+          3100
+        ],
+        [
+          "mixed_mechanisms",
+          3110
+        ]
+      ],
+      "slower_than_private_rate": 0.08928571428571429,
+      "worse_final_regret_than_private": [
+        [
+          "induced_drag",
+          3110
+        ],
+        [
+          "climb_power",
+          3114
+        ],
+        [
+          "local_efficiency",
+          3103
+        ],
+        [
+          "local_efficiency",
+          3114
+        ],
+        [
+          "local_efficiency",
+          3119
+        ],
+        [
+          "local_efficiency",
+          3120
+        ],
+        [
+          "local_efficiency",
+          3121
+        ],
+        [
+          "local_efficiency",
+          3122
+        ],
+        [
+          "local_efficiency",
+          3123
+        ]
+      ]
+    }
+  }
+}

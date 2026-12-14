@@ -102,7 +102,7 @@ def select(graph, history, incumbent, cfg):
     if cfg.fantasies and step+1 < cfg.budget and len(points) > 1:
         from .planning import plan
         j, extra_detail["plan"] = plan(graph, posterior, history, incumbent, points, scores,
-                                       order, cfg, audit)
+                                       order, cfg, audit, value_mode=cfg.value_mode)
     local = posterior.local_weights(points[j])
     if local:
         extra_detail["local_weights"] = local
