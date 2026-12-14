@@ -5,6 +5,7 @@ the dh coefficient prior SD and compares pair-vs-shared under identical graphs.
 No RCAIDE calls, new truth generation, or formal holdout access.
 """
 import argparse
+from contextlib import redirect_stderr, redirect_stdout
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 import hashlib
@@ -13,6 +14,7 @@ import math
 import os
 from pathlib import Path
 import sys
+from datetime import datetime
 from tempfile import TemporaryDirectory
 
 for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
@@ -170,7 +172,7 @@ def manifest():
            ROOT/"experiments"/"residual_fit.py",
            ROOT/"experiments"/"launch_v010.py",
            ROOT/"experiments"/"pilot_v010.py",
-           Path(__file__),v015.ARCHIVE/"manifest.json",
+           Path(__file__),ROOT/"run_v016.cmd",v015.ARCHIVE/"manifest.json",
            v015.OUT/"manifest.json",v015.OUT/"summary.json"]
     for route in ROUTES:
         for seed in SEEDS:
@@ -353,6 +355,16 @@ def execute(root,check=False):
     print("DONE",result["blocks"],"blocks",result["new_trajectories"],"new trajectories",flush=True)
 
 
+class Tee:
+    def __init__(self,*streams):
+        self.streams=streams
+    def write(self,value):
+        for stream in self.streams: stream.write(value)
+        return len(value)
+    def flush(self):
+        for stream in self.streams: stream.flush()
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=("check","all"),nargs="?",default="check")
@@ -363,12 +375,21 @@ def main():
     bind("v0.16 prior scale sensitivity")
     lock=ROOT/"results"/".v016-scale-sweep.lock"
     lock.parent.mkdir(parents=True,exist_ok=True)
+    OUT.mkdir(parents=True,exist_ok=True)
     with lock.open("a+b") as f:
         try: msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
         except OSError: raise SystemExit("Another v0.16 run is active.")
-        if args.stage=="check":
-            with TemporaryDirectory() as tmp: execute(Path(tmp)/"check",True)
-        else: execute(OUT)
+        with (OUT/"run_v016.log").open("a",encoding="utf-8") as log:
+            tee=Tee(sys.stdout,log)
+            tee_err=Tee(sys.stderr,log)
+            with redirect_stdout(tee),redirect_stderr(tee_err):
+                print(datetime.now().astimezone().isoformat(timespec="seconds"),
+                      "starting",args.stage,"|",REVISION,flush=True)
+                if args.stage=="check":
+                    with TemporaryDirectory() as tmp: execute(Path(tmp)/"check",True)
+                else: execute(OUT)
+                print(datetime.now().astimezone().isoformat(timespec="seconds"),
+                      "finished",args.stage,flush=True)
 
 
 if __name__=="__main__":
