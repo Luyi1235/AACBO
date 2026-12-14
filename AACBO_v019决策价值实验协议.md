@@ -18,7 +18,7 @@ V_{\mathrm{full}}(x)=
 \right].
 \]
 
-构造一个反事实模型：同样用 \(Y_x\) 更新每个假设内部的 GP，但将当前 EffectFamily 混合权重固定在 \(w_t\)，不允许证据重新分配机制概率。由此得到 \(V_{\mathrm{frozen}}(x)\)。无新观测时的参考值为
+构造一个反事实模型：同样用 \(Y_x\) 更新每个假设内部的 GP，但将本轮显式设置 evidence_power 的目标 EffectFamily 混合权重固定在 \(w_t\)，不允许证据重新分配机制概率。由此得到 \(V_{\mathrm{frozen}}(x)\)。无新观测时的参考值为
 
 \[
 V_0(x)=\max_{a\in A_t\setminus\{x\}}\alpha_t(a;D_t).

@@ -62,7 +62,8 @@ def plan(graph, posterior, history, incumbent, points, scores, order, cfg, audit
     frozen_weights = {
         name: model.weights.copy()
         for name, model in posterior.models.items()
-        if isinstance(model.spec.effects, EffectFamily)
+        if (isinstance(model.spec.effects, EffectFamily)
+            and model.spec.effects.evidence_power is not None)
     }
 
     details = []
@@ -134,7 +135,7 @@ def plan(graph, posterior, history, incumbent, points, scores, order, cfg, audit
             data_value=data_value, mechanism_value=mechanism_value,
             total_value=total_value, failure_continuation=if_failed,
             continuation_bonus=later, p_complete=float(p_ok[j]),
-            changed_fantasies=changed, score=float(score),
+            changed_fantasies=changed, score=float(score), total=float(score),
         ))
     chosen = max(range(len(ids)), key=lambda j: (details[j]["score"], -j))
     return ids[chosen], dict(chosen=chosen, alternatives=details,
