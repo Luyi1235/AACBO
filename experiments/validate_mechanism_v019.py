@@ -327,42 +327,75 @@ def summarize(root, tasks=m.TASKS, seeds=m.SEEDS, modes=m.MODES,
 def execute(root, check=False):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
-    manifest_path = root / "manifest.json"
-    expected = manifest()
-    if manifest_path.exists():
-        if read(manifest_path) != expected:
-            raise ValueError("Manifest changed")
-    else:
-        if any(root.glob("*/*.json")):
-            raise ValueError("Checkpoints without manifest")
-        write(manifest_path, expected)
-    pairs = ([(m.TASKS[0], m.SEEDS[0]), (m.TASKS[-1], m.SEEDS[1])] if check else
-             [(task, seed) for task in m.TASKS for seed in m.SEEDS])
-    jobs = [(root, task, seed) for task, seed in pairs]
-    with ProcessPoolExecutor(2, initializer=_worker_init) as pool:
-        done = []
-        for i, item in enumerate(pool.map(block, jobs), 1):
-            done.append(item)
-            if i % 8 == 0 or i == len(jobs):
-                print(f"v019 {i}/{len(jobs)} blocks", flush=True)
-        if check:
-            stamps = {root/task/f"{seed}.json":
-                      (root/task/f"{seed}.json").stat().st_mtime_ns for task, seed in pairs}
-            if list(pool.map(block, jobs)) != done or any(
-                    path.stat().st_mtime_ns != stamp for path, stamp in stamps.items()):
-                raise ValueError("Resume changed checkpoints")
-            print("CHECK PASSED", flush=True)
-            return
-    expected_files = {root/task/f"{seed}.json" for task, seed in pairs}
-    if set(root.glob("*/*.json")) != expected_files:
-        raise ValueError("Unexpected checkpoint set")
-    summary = summarize(root)
-    write(root / "summary.json", summary)
-    for mode, result in summary["groups"]["all"]["methods"].items():
-        print(mode, result["first005"], result["exact_hits"],
-              result["regret_conditional"], flush=True)
-    print("DONE", summary["blocks"], "blocks", summary["trajectories"],
-          "trajectories", flush=True)
+    log_path = root / "run.log"
+    log_path.write_text("", encoding="utf-8")
+    started = __import__("time").perf_counter()
+
+    def log(message):
+        line = str(message)
+        print(line, flush=True)
+        with log_path.open("a", encoding="utf-8") as stream:
+            stream.write(line + "\n")
+
+    exit_code = 0
+    try:
+        log("START=" + __import__("datetime").datetime.now().astimezone().isoformat())
+        log("REVISION=" + m.REVISION)
+        log("PYTHON=" + sys.version.replace("\n", " "))
+        log("NUMPY=" + np.__version__)
+        log("SCIPY=" + scipy.__version__)
+        log("CPU_LOGICAL=" + str(os.cpu_count()))
+        log("TASKS=" + ",".join(m.TASKS))
+        log("SEEDS=" + str(m.SEEDS[0]) + "-" + str(m.SEEDS[-1]))
+        log("METHODS=" + ",".join(m.MODES))
+        log("FANTASIES=" + str(m.FANTASIES) + " SHORTLIST=" + str(m.SHORTLIST))
+        log("BUDGET=" + str(m.BUDGET) + " INITIAL=" + str(m.INITIAL)
+            + " DRAWS=" + str(m.DRAWS))
+        manifest_path = root / "manifest.json"
+        expected = manifest()
+        if manifest_path.exists():
+            if read(manifest_path) != expected:
+                raise ValueError("Manifest changed")
+        else:
+            if any(root.glob("*/*.json")):
+                raise ValueError("Checkpoints without manifest")
+            write(manifest_path, expected)
+        pairs = ([(m.TASKS[0], m.SEEDS[0]), (m.TASKS[-1], m.SEEDS[1])] if check else
+                 [(task, seed) for task in m.TASKS for seed in m.SEEDS])
+        jobs = [(root, task, seed) for task, seed in pairs]
+        with ProcessPoolExecutor(2, initializer=_worker_init) as pool:
+            done = []
+            for i, item in enumerate(pool.map(block, jobs), 1):
+                done.append(item)
+                if i % 8 == 0 or i == len(jobs):
+                    log(f"v019 {i}/{len(jobs)} blocks")
+            if check:
+                stamps = {root/task/f"{seed}.json":
+                          (root/task/f"{seed}.json").stat().st_mtime_ns
+                          for task, seed in pairs}
+                if list(pool.map(block, jobs)) != done or any(
+                        path.stat().st_mtime_ns != stamp for path, stamp in stamps.items()):
+                    raise ValueError("Resume changed checkpoints")
+                log("CHECK PASSED")
+                return
+        expected_files = {root/task/f"{seed}.json" for task, seed in pairs}
+        if set(root.glob("*/*.json")) != expected_files:
+            raise ValueError("Unexpected checkpoint set")
+        summary = summarize(root)
+        write(root / "summary.json", summary)
+        for mode, result in summary["groups"]["all"]["methods"].items():
+            log(mode + " " + str(result["first005"]) + " "
+                + str(result["exact_hits"]) + " " + str(result["regret_conditional"]))
+        log("DONE " + str(summary["blocks"]) + " blocks "
+            + str(summary["trajectories"]) + " trajectories")
+    except Exception as exc:
+        exit_code = 1
+        log("ERROR=" + type(exc).__name__ + ": " + str(exc))
+        raise
+    finally:
+        log("END=" + __import__("datetime").datetime.now().astimezone().isoformat())
+        log("ELAPSED_SECONDS=" + str(__import__("time").perf_counter() - started))
+        log("EXIT_CODE=" + str(exit_code))
 
 
 def main():

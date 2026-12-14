@@ -82,4 +82,4 @@ v0.18 已完成证据温度实验。总体优化速度未显示中间温度优�
 .\run_v019.cmd check
 .\run_v019.cmd all
 ```
-结果目录：results/validation_v019/decision_value/。回传 manifest、summary、72 个 checkpoint 和完整日志。实验前确认没有其他长任务运行；不要改动预注册设置。
+结果目录：results/validation_v019/decision_value/，正式运行自动保存 run.log。回传 manifest、summary、72 个 checkpoint 和完整日志。实验前确认没有其他长任务运行；不要改动预注册设置。

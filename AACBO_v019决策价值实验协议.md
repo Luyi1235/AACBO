@@ -122,6 +122,6 @@ GitHub CI 只执行源码编译、CLI 检查和小型单元/续跑测试，不�
 
 完整输出目录：
 
-results/validation_v019/decision_value/
+results/validation_v019/decision_value/。正式运行会自动写入 run.log。
 
 应回传 manifest.json、summary.json、全部 72 个任务/种子 checkpoint 和完整运行日志。禁止读取 v0.17/v0.18 结果作为输入，禁止调用 RCAIDE、读取历史飞行缓存或访问预留的 320 个正式设计。不要改变任务、种子、温度、预算、fantasy 数、shortlist 或方法配置后混入同一批结果。
