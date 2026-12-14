@@ -26,10 +26,15 @@ class Config:
     fantasies: int = 0
     shortlist: int = 5
     freeze_guard: bool = False
+    value_mode: str = "continuation"
 
     def __post_init__(self):
-        if (not all(type(v) is int for k,v in asdict(self).items() if k != "freeze_guard") or
-                type(self.freeze_guard) is not bool or self.shortlist < 2 or
+        if (not all(type(v) is int for k,v in asdict(self).items()
+                    if k not in ("freeze_guard", "value_mode")) or
+                type(self.freeze_guard) is not bool or type(self.value_mode) is not str or
+                self.value_mode not in ("continuation", "mechanism_voi") or
+                (self.value_mode != "continuation" and self.fantasies == 0) or
+                self.shortlist < 2 or
                 self.fantasies < 0 or self.fantasies > self.draws or self.fantasies == 1 or
                 self.fantasies & (self.fantasies-1) or
                 not 0 <= self.initial <= self.budget or self.budget < 1 or

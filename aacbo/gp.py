@@ -70,7 +70,7 @@ class MechanismGP:
     """Fixed, maximum-evidence, or discrete Bayesian model-averaged task kernel."""
     GRID = (0., .25, .5, .75, 1.)
 
-    def __init__(self, spec, samples, frozen=None):
+    def __init__(self, spec, samples, frozen=None, frozen_weights=None):
         self.spec = spec
         X = np.array([s[0] for s in samples], float).reshape(len(samples), len(spec.parents))
         groups = np.array([s[1] for s in samples], dtype=str)
@@ -91,13 +91,22 @@ class MechanismGP:
                                for e in family.options]
             ll = np.array([c.log_evidence for c in self.components])
             power = float(family.update) if family.evidence_power is None else family.evidence_power
-            self.weights = softmax(np.log(family.prior) + power*ll)
+            weights = softmax(np.log(family.prior) + power*ll)
+            if frozen_weights is not None:
+                fixed = np.asarray(frozen_weights, dtype=float)
+                if (fixed.shape != weights.shape or not np.isfinite(fixed).all()
+                        or np.min(fixed) < 0 or not np.isclose(fixed.sum(), 1.0, atol=1e-12)):
+                    raise ValueError("Invalid frozen structure weights")
+                weights = fixed / fixed.sum()
+            self.weights = weights
             self.rho = None
             for i, (name, c) in enumerate(zip(family.names, self.components)):
                 c.spread = family.spread
                 self.structure[name] = dict(prior=family.prior[i], log_evidence=float(ll[i]),
                                             weight=float(self.weights[i]))
             return
+        if frozen_weights is not None:
+            raise ValueError("Frozen structure weights require an EffectFamily")
         if spec.effects:
             self.components = [EffectGP(spec, X, groups, y, matern)]
             self.weights, self.rho = np.ones(1), None
