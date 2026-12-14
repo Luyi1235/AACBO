@@ -68,6 +68,7 @@ class Optimizer:
                         node["local"].setdefault("reserve", False)
             for key, value in (("fantasies", 0), ("shortlist", 5), ("freeze_guard", False)):
                 data["meta"]["config"].setdefault(key, value)
+            data["meta"]["config"].setdefault("value_mode", "continuation")
             data["meta"]["config"].setdefault("strata_limit", 32)
             if "candidates" not in data["meta"]["config"]:
                 if len(data["history"]) < cfg.budget:

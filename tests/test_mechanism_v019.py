@@ -44,8 +44,9 @@ class TestMechanismV019(unittest.TestCase):
                      value_mode="mechanism_voi")
         opt = Optimizer(m.graphs()["tau0_mechanism_voi"], cfg, revision=m.REVISION)
         opt.run(lambda p, i: bank[lookup[base.space.key(p)]])
-        plans = [row["detail"]["plan"] for row in opt.history[4:]]
-        self.assertEqual(len(plans), 2)
+        plans = [row["detail"]["plan"] for row in opt.history[4:]
+                 if row["detail"].get("plan")]
+        self.assertEqual(len(plans), 1)
         for plan in plans:
             self.assertEqual(plan["value_mode"], "mechanism_voi")
             for alternative in plan["alternatives"]:

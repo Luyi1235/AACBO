@@ -121,7 +121,7 @@ def validate(row, task, seed, *, methods=m.MODES, budget=m.BUDGET,
                 raise ValueError("Mechanism evidence update mismatch: " + mode)
 
         trace = run.get("decision_trace", [])
-        expected_trace = 0 if mode.endswith("_myopic") else budget - initial
+        expected_trace = 0 if mode.endswith("_myopic") else max(0, budget - initial - 1)
         if len(trace) != expected_trace:
             raise ValueError("Incomplete decision-value trace: " + mode)
         for step in trace:

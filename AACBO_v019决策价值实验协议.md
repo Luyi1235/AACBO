@@ -116,8 +116,8 @@ GitHub CI 只执行源码编译、CLI 检查和小型单元/续跑测试，不�
 确认工作机没有其他长实验后，同步开发分支，在仓库根目录执行：
 
 ```powershell
-.\\run_v019.cmd check
-.\\run_v019.cmd all
+.\run_v019.cmd check
+.\run_v019.cmd all
 ```
 
 完整输出目录：
