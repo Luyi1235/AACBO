@@ -140,7 +140,9 @@ def summarize(root,tasks=m.TASKS,seeds=m.SEEDS):
                  for a,b in comparisons})
  calibration={}
  for label,ts in groups.items():
-  truth=0. if label=="shared" else 1.
+  truth=np.array([float(m.DEFINITIONS[t][1]!="both")
+                  for t in ts for seed in seeds
+                  for _ in range(m.BUDGET-m.INITIAL)],float)
   calibration[label]={}
   for mode in m.MODE_POWER:
    w=np.array([step["residual"]["weight"] for t in ts for seed in seeds
