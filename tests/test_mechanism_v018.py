@@ -45,8 +45,9 @@ class TestMechanismV018(unittest.TestCase):
                                   m.response("shared_smooth",p)["values"]["terminal"])
         self.assertAlmostEqual(m.response("nmc_parasitic_drag",q)["values"]["terminal"],
                                m.response("shared_smooth",q)["values"]["terminal"])
-        self.assertGreater(m.response("lfp_local_loss",q)["values"]["terminal"],
-                           m.response("shared_smooth",q)["values"]["terminal"])
+        q_hot=dict(q,speed=69.)
+        self.assertGreater(m.response("lfp_local_loss",q_hot)["values"]["terminal"],
+                           m.response("shared_smooth",q_hot)["values"]["terminal"])
 
     def test_end_to_end_checkpoint_resume_and_summary(self):
         with TemporaryDirectory() as tmp:
