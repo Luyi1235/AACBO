@@ -149,9 +149,11 @@ def validate(row, task, seed, *, methods=m.MODES, budget=m.BUDGET,
                     raise ValueError("Wrong continuation action score: " + mode)
                 if mode.startswith("tau0_") and abs(alt["mechanism_value"]) > 1e-12:
                     raise ValueError("Zero evidence power must have zero mechanism value")
-        if trace and any(step["chosen"] < 0 or step["chosen"] >= len(step["alternatives"])
-                         for step in trace):
-            raise ValueError("Invalid selected alternative: " + mode)
+        for step in trace:
+            if step["chosen"] < 0 or step["chosen"] >= len(step["alternatives"]):
+                raise ValueError("Invalid selected alternative: " + mode)
+            if step["selected"] != step["alternatives"][step["chosen"]]:
+                raise ValueError("Selected decision trace does not match its alternative: " + mode)
     if any(start != starts[0] for start in starts[1:]):
         raise ValueError("Methods do not share the same initial designs")
     return row
