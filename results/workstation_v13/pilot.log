@@ -1,0 +1,52 @@
+commit=fda359b395163e8281155f1037a576b74866e874 stage=pilot budget=396 logical_cpus=[4, 11, 12, 14, 16, 19, 20, 22, 24, 26, 28, 30]
+Checked 43 files. Pinned AACBO dependency commit 57e1f9e952edcff2387116dc65fadc408138c887
+pilot 3 seeds x 10 arms N 24 = 396 + 2 anchors. Physical cores: 12
+test_baselines (v13.test_machine.Test.test_baselines) ... ok
+test_failed_calls (v13.test_machine.Test.test_failed_calls) ... ok
+test_hierarchy (v13.test_machine.Test.test_hierarchy) ... ok
+test_paired (v13.test_machine.Test.test_paired) ... ok
+test_prior (v13.test_machine.Test.test_prior) ... ok
+test_proposals (v13.test_machine.Test.test_proposals) ... ok
+test_resume (v13.test_machine.Test.test_resume) ... ok
+test_weights_and_flow (v13.test_machine.Test.test_weights_and_flow) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.908s
+
+OK
+pilot 3 seeds x 10 arms N 24 = 396 + 2 anchors. Physical cores: 12
+Anchors [('complete', 10.594000000040978), ('complete', 10.078000000037719)]
+1 3 (1351000, 'init', 12) charged failures 0
+2 3 (1352000, 'init', 12) charged failures 0
+3 3 (1353000, 'init', 12) charged failures 0
+1 30 (1353000, 'Linked', 24) charged failures 0
+2 30 (1352000, 'Linked', 24) charged failures 0
+3 30 (1351000, 'Equal', 24) charged failures 0
+4 30 (1351000, 'MixedBO', 24) charged failures 0
+5 30 (1351000, 'LinkedAll', 24) charged failures 0
+6 30 (1351000, 'Linked', 24) charged failures 0
+7 30 (1353000, 'Equal', 24) charged failures 0
+8 30 (1352000, 'Equal', 24) charged failures 0
+9 30 (1352000, 'LinkedAll', 24) charged failures 0
+10 30 (1352000, 'MixedBO', 24) charged failures 0
+11 30 (1353000, 'LinkedAll', 24) charged failures 0
+12 30 (1353000, 'MixedBO', 24) charged failures 0
+13 30 (1351000, 'LinkedTied', 24) charged failures 0
+14 30 (1352000, 'LinkedTied', 24) charged failures 0
+15 30 (1351000, 'LinkedPair', 24) charged failures 0
+16 30 (1351000, 'Flat', 24) charged failures 0
+17 30 (1353000, 'LinkedTied', 24) charged failures 0
+18 30 (1352000, 'LinkedPair', 24) charged failures 0
+19 30 (1351000, 'V13', 24) charged failures 0
+20 30 (1352000, 'Flat', 24) charged failures 0
+21 30 (1353000, 'LinkedPair', 24) charged failures 0
+22 30 (1352000, 'V13', 24) charged failures 0
+23 30 (1353000, 'Flat', 24) charged failures 0
+24 30 (1353000, 'V13', 24) charged failures 0
+25 30 (1352000, 'GA', 24) charged failures 0
+26 30 (1351000, 'GA', 24) charged failures 0
+27 30 (1352000, 'Random', 24) charged failures 0
+28 30 (1351000, 'Random', 24) charged failures 0
+29 30 (1353000, 'GA', 24) charged failures 0
+30 30 (1353000, 'Random', 24) charged failures 0
+<result-dir>\return_pilot.zip
