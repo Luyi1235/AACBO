@@ -1,32 +1,70 @@
-# AACBO｜论文框架、实现与实验审阅
+# AACBO V13  ·  12 核 RCAIDE 连续设计实验
 
-**Architecture-Aware Causal Bayesian Optimization · 架构感知因果贝叶斯优化**
+目标是考察相同 MDA 预算下，面对全新设计时 V13-B 的可行电耗，以及逐响应共享优于固定共享的条件。主方法在代码中记为 Linked，V13 表示 V13-A。试跑用于检查运行和数值稳定性，完整实验才用于比较。真实 RCAIDE 评价在工作机上执行。
 
-独立研究快照 `paper/aacbo-v1-c10`。当前状态：v1.0 共享策略 + 九变量冷启动适配器，已完成 Experiment C 单工况十组配对开发验证（C10）。论文处于方法与证据审查阶段。
+## 直接运行
 
-**研究问题**：同一飞机的不同离散设计方案遵循部分共同物理规律。如何在有限的多学科分析（MDA）预算下复用这些规律，同时保留分支差异，尽早找到低电能需求的可行设计？
+在求解器目录的上一级打开终端，使用下列命令单独拉取运行代码。保留原仓库和原结果目录。
 
-| 先看什么 | 对应材料 |
-|---|---|
-| 论文逻辑、拟议贡献与证据边界 | [论文框架](paper/FRAMEWORK.md) · [给审阅者的任务](REVIEW.md) |
-| 三层算法、物理图、数学定义和伪代码 | [方法与代码对照](paper/METHOD.md) · [核心库](aacbo/) · [九变量实现](experiment_c_20261218/c4_problem.py) |
-| 实验设计、历史协议与未完成项 | [实验地图](paper/DESIGN.md) · [C10 协议](experiment_c_20261218/complex10.md) · [输入与源码指纹](results/experiment_c_complex10/analysis/protocol.json) |
-| 实验结果、失败和反例 | [C10 报告](results/experiment_c_complex10/analysis/README.md) · [逐步轨迹及预测](results/experiment_c_complex10/analysis/trajectories.csv) · [开发消融](paper/development/) |
-| 数据与复核 | [C10 全部原始航段 ZIP](results/experiment_c_complex10/AACBO_C10_raw.zip) · [原始索引](results/experiment_c_complex10/analysis/raw_index.csv) · [复核说明](REPRODUCE.md) |
+```bash
+git clone --depth 1 --single-branch --branch workstation/v13-12core https://github.com/Luyi1235/AACBO.git AACBO-V13
+cd AACBO-V13
+git rev-parse HEAD
+```
 
-## 已观察到什么
+使用原 V12 的工作机 Python 环境和干净的 RCAIDE 仓库，仓库要包含 VnV。Python 3.12，NumPy 2.4.6，SciPy 1.15.3，pandas 2.2.3。求解器固定提交为 32a9bb151816f8a9dbcd70f6c340fe9fbb8d4469。默认相对于仓库根目录读取 ../aacbo-solver，写入 ../aacbo-v13-result，支持绝对路径。脚本不会安装包或切换分支。
 
-102 km、750 m 电动 Twin Otter 概念衍生机。机翼、电池与飞行参数联合优化；每组共享 12 个初始点，各方法再选 36 次。每个数值为十个种子上**截至第 48 次评估的最佳可行任务电能**均值 ± 样本标准差。
+Windows PowerShell
 
-| 方法 | J / kWh ↓ | 初始化后可行数 |
-|---|---:|---:|
-| AACBO | 70.472 ± 0.240 | 109/360 |
-| Mixed-variable BO | 71.732 ± 1.099 | 248/360 |
-| GA | 73.359 ± 1.496 | 341/360 |
-| Random Search | 74.955 ± 1.537 | 208/360 |
+```powershell
+.\v13\Run12.ps1 -Stage pilot
+.\v13\Run12.ps1 -Stage full
+```
 
-AACBO 在 9/10 组终点优于 Mixed BO，但主动可行率只有 30.28%。这两点需要一起解释。**单工况整体策略对比无法识别双假设的净贡献。** 旧小网格中有更简单的端点模型比等权更快，见[冷启动对照](results/cold_demo/summary.csv)。
+Linux
 
-![最佳可行电能、配对终点与可行性诊断](results/experiment_c_complex10/analysis/preview.png)
+```bash
+bash v13/Run12.sh pilot
+bash v13/Run12.sh full
+```
 
-本分支无需检出其他分支即可核对 C10。根目录的 `examples/aacbo_v1.py` 是旧网格冻结入口；本轮使用 `experiment_c_20261218/c4_problem.py` 和 `c10_run.py`。`formal_v1/`、`paper_smo_20261217/` 与 `experiment_c_20261218/inputs/` 保留设计沿革，不能作为 C10 的实际运行清单。第三方 RCAIDE 需另行安装。
+第一条执行试跑。检查通过后第二条使用相同目录继续。也可以直接运行 full。求解器位置不同时，PowerShell 增加 -Solver 和 -OutputDir 参数，Linux 在阶段后依次指定求解器和输出目录。如果虚拟环境未激活，PowerShell 用 -Python 指定解释器，Linux 用 PYTHON 环境变量。
+
+## 来源与隔离
+
+本分支已包括实验所需的 AACBO 源码、物理接口、启动脚本与校验清单。克隆完整后，启动脚本直接校验 43 个本地文件，无需另行下载历史数据。第三方依赖和 RCAIDE 沿用 V12 的工作机环境。程序仅在基础文件缺失时才尝试从本地仓库或以下固定版本恢复。两个校验点只用于物理环境检查。
+
+https://github.com/Luyi1235/AACBO/tree/57e1f9e952edcff2387116dc65fadc408138c887
+
+如需分开检查，在仓库根目录依次执行以下命令。前三行无需运行求解器，最后一行仅核验两个物理点。试跑和正式阶段自动包含这些检查。
+
+```
+python setup_v13.py --offline
+python -B -m v13.machine plan --stage full
+python -B -m unittest -v v13.test_machine
+python -B -m v13.machine check --solver ../aacbo-solver
+```
+
+若依赖哈希不匹配，请保留已有目录，在新目录重新克隆。请勿将输出写入程序或求解器目录。程序禁止关闭断言。
+
+## 固定实验方案
+
+- 102 km、750 m，复杂机翼重量模型，4 航段，目标为最小化任务端电耗。总质量不超过 5670 kg，最低 SOC 不小于 0.65，全程油门在 [0,1]。同一空间和约束用于所有方法。
+- 以矩形、梯形和折线翼分别搭配 NMC 或 LFP。设计变量为电池类型、并联数、翼面积、展弦比、梢根比、折点位置、扭转角、速度和爬升率。矩形翼固定折点位置，电池类型决定有效并联数集合。
+- 初始 12 点每种子只评价一次，覆盖六类架构，各方法共享结果。后续每条轨迹只看自己已评价的设计。BO 方法每轮至多 512 个候选、两次局部细化、128 条 Sobol 路径。保留联合约束期望改进和求解可用概率。初始无可行解时先追求可行概率。
+- 试跑使用前 3 个种子，10 种方法各追加 12 次，共 396 次设计评价和 2 个校验点。完整实验使用 1351000 到 1362000 间隔 1000 的 12 个种子，各方法追加 36 次，共 4464 次设计评价和 2 个校验点。复用试跑时新增 4068 次。试跑与完整实验有重叠。
+- 12 个独立物理核，每核允许一个逻辑处理器，最多 12 个子进程，各数值库单线程。先运行两个校验点，再分阶段完成各轨迹。物理或算术失效占用预算。基础设施异常将隔离该轨迹，其他轨迹继续，缺项时不生成完整结论。相同配置和目录重复启动会校验并复用已完成结果，禁止同时写入同一目录。
+- 终点主指标是 N48 的已评价最优可行电耗。先报告有可行解的种子数，再对共同可行的种子计算“对照减 Linked”的配对差值。另列 N12、N24、N36，主动选点可行率、失效数和时间。每轮结果写入 raw，汇总在 analysis。试跑回传 return_pilot.zip，完整运行回传 return_full.zip 及相应校验文件。档案不含求解器和程序源码。
+
+| 程序标识 | 对照含义 |
+| --- | --- |
+| Linked | V13-B，V12 条件物理趋势、逐响应后验共享、质量和电耗逐级传播 |
+| Equal | 原 C10，能耗残差按完全共享和分电池独立等权混合 |
+| V13 | V13-A，沿 C10 原物理图按响应推断共享方式 |
+| LinkedAll | 与 B 相同的先验和传播，所有残差始终跨架构共享 |
+| LinkedTied | 与 B 相同，各响应共用同一个随机分区 |
+| LinkedPair | 与 B 相同，残差只在同翼型类别与电池组合内共享 |
+| Flat | 保留 B 的响应分区推断，以名义父节点计算趋势，保留电耗与 SOC 的代数耦合 |
+| MixedBO、GA、Random | 原 C10 的直接混合变量 BO、遗传算法和随机搜索 |
+
+应先比较 Linked 与 MixedBO、GA、Random 和 Equal，再比较 Linked 与 LinkedAll、LinkedTied、LinkedPair 和 Flat。V13-A 与 B 的差值同时含物理趋势和协方差变化，无法单独识别某一个模块。旧 V12 只在固定候选集上选点，没有在线参赛。
