@@ -1,4 +1,10 @@
-# AACBO｜论文框架、实现与实验审阅
+# AACBO V12｜12 核验证结果
+
+**[实验结果与数据索引](results/v12-12core/README.md)** · [完整返回包](results/v12-12core/return.zip) · [SHA-256](results/v12-12core/return.zip.sha256) · [配对结果](results/v12-12core/analysis/paired.csv) · [工作机协议](confirm12/WORKSTATION.md)
+
+两个锚点通过，576 次正式评价和八种策略的回放完成。主对照 Port 与 All 在 N10 的最佳可行电能逐对相同。下文为原有 C10 快照的历史说明。
+
+## AACBO｜论文框架、实现与实验审阅
 
 **Architecture-Aware Causal Bayesian Optimization · 架构感知因果贝叶斯优化**
 
