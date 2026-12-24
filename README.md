@@ -1,70 +1,57 @@
-# AACBO V13  ·  12 核 RCAIDE 连续设计实验
+# AACBO V14 · 12 核 RCAIDE 飞行器设计优化
 
-目标是考察相同 MDA 预算下，面对全新设计时 V13-B 的可行电耗，以及逐响应共享优于固定共享的条件。主方法在代码中记为 Linked，V13 表示 V13-A。试跑用于检查运行和数值稳定性，完整实验才用于比较。真实 RCAIDE 评价在工作机上执行。
+本分支是从共同初始设计出发的独立验证。一次克隆即包含 V14、九种方法所需的模型和原工作机调度代码。固定基础代码来自 [AACBO fda359b3](https://github.com/Luyi1235/AACBO/tree/fda359b395163e8281155f1037a576b74866e874)，保存在 base，含 43 项文件校验。只运行根目录的 run14.py。不要执行 base 中的 V13 启动脚本。无需历史实验归档。
 
-## 直接运行
+## 配置与启动
 
-在求解器目录的上一级打开终端，使用下列命令单独拉取运行代码。保留原仓库和原结果目录。
+可复用 V13 的工作机环境。要求 Git、Python 3.12，NumPy 2.4.6、SciPy 1.15.3、pandas 2.2.3，以及带 VnV 的干净 [RCAIDE_LEADS 固定提交](https://github.com/leadsgroup/RCAIDE_LEADS/tree/32a9bb151816f8a9dbcd70f6c340fe9fbb8d4469)。如需新建 Python 环境，在独立虚拟环境内执行 `python -m pip install --only-binary=:all: -r base/research_v2/requirements.txt`。不要使用 Python -O。
+
+在新目录执行下列命令。核对 HEAD 与实验负责人提供的固定 SHA 相同后再运行。已有检出及中断实验请复用原始输出目录。相对路径以仓库根目录为准。将 ../aacbo-solver 替换为本机真实路径。原求解器版本不同或工作树有改动时请另建固定版本的工作树，避免覆盖已有工作。
 
 ```bash
-git clone --depth 1 --single-branch --branch workstation/v13-12core https://github.com/Luyi1235/AACBO.git AACBO-V13
-cd AACBO-V13
+git clone --depth 1 --single-branch --branch workstation/v14-12core https://github.com/Luyi1235/AACBO.git AACBO-V14
+cd AACBO-V14
 git rev-parse HEAD
+python -B -u run14.py plan
+python -B -u run14.py all --solver ../aacbo-solver --out ../aacbo-v14-result --workers 12 --export
 ```
 
-使用原 V12 的工作机 Python 环境和干净的 RCAIDE 仓库，仓库要包含 VnV。Python 3.12，NumPy 2.4.6，SciPy 1.15.3，pandas 2.2.3。求解器固定提交为 32a9bb151816f8a9dbcd70f6c340fe9fbb8d4469。默认相对于仓库根目录读取 ../aacbo-solver，写入 ../aacbo-v13-result，支持绝对路径。脚本不会安装包或切换分支。
+all 按顺序检查源文件和 9 种选点路径，以真实求解器复核 2 个物理校验点，先试跑再全量，对每个阶段核验清单、逐条哈希、轨迹父链、求解输出、约束、四航段电耗和归档一致性。选点路径自检的模拟数据只在内存中使用。模式 check 仅做自检与物理校验，pilot 停在试跑核验完成后，verify 仅在已有完整本地结果目录上复核。可用 --export 导出核验后的结果，脚本本身不推送 Git。
 
-Windows PowerShell
+- Windows 或 Linux，12 个进程。进程树限制在 12 个不同物理核心上，每核选一个逻辑处理器，底层数值库单线程。不要再并行启动另一份同目录实验。
+- 试跑用前 3 个种子，9 种方法，预算 24，27 条轨迹，360 次设计评价。全量使用 12 个种子，9 种方法，预算 48，108 条轨迹，4,032 次设计评价。两个物理校验点另计。全量包含试跑，两阶段复用同一输出目录。
+- 每个种子共享 12 个初始点，随后各方法独立求解 36 个新点。种子为 1451000 至 1462000，步长 1000。每轮比较 406 个候选。检查点为 N12、N24、N36、N48。
+- 求解器明确返回的允许失败计入评价预算。基础环境或记录校验错误应查明原因，保留现场，不要删除历史或篡改代码继续。中断后在相同环境、相同提交及相同输出目录重跑原命令。若已存在完整阶段归档和校验文件，程序先核验再复用。
 
-```powershell
-.\v13\Run12.ps1 -Stage pilot
-.\v13\Run12.ps1 -Stage full
-```
+## 实验问题
 
-Linux
+任务为 C10 电动飞机 102 km 航程、750 m 高度的四航段任务。目标是降低端电耗，约束为质量不超过 5670 kg、最低 SOC 不低于 65%、油门在 [0, 1]。不加载既往试验标签。
+
+| 方法 | 用途 |
+|---|---|
+| V14 | 逐响应共享、分架构细化、并联数投影和条件积分 |
+| V13B | 原候选与原联合抽样评分 |
+| Local | 保留全局覆盖，局部细化只围绕当前最优与全局领先点 |
+| Within | 保留架构名额，各架构只从本架构领先点细化 |
+| All | 所有响应残差全共享 |
+| State | 仅放电修正残差按化学体系划分 |
+| Neighbor | 直接检查相邻并联数 |
+| PoolOnly | 新候选生成配原联合抽样评分 |
+| IntegralOnly | 原候选集仅在最终排序使用条件积分 |
+
+主终点为 N48 最优可行端电耗。先报告找到可行解的种子数，再按共同可比较种子报告平均值、配对差、95% 重采样区间、胜平负和主动评价可行率。差值按对照减 V14 计算，单位 kWh。Local、Within、All、State 直接检验架构感知的不同作用。
+
+## 结果回传
+
+成功后只提交 results/workstation_v14/。该目录含两阶段原始结果归档、SHA-256、运行清单、核验摘要和各检查点的可读统计表。优先阅读 analysis/s12_N48/summary.csv、paired.csv、by_seed.csv。保留机上原始输出目录。检查公开范围及意外日志中的私有路径，不提交环境、求解器、凭据和临时文件。
+
+新结果分支首次发布可用以下命令。若同名远端分支已经存在，先核对远端结果和提交，禁止强制推送。
 
 ```bash
-bash v13/Run12.sh pilot
-bash v13/Run12.sh full
+git add -- results/workstation_v14/
+git diff --cached --stat
+git commit -m "Record verified AACBO V14 pilot and full RCAIDE results"
+git push origin HEAD:refs/heads/results/v14-12core
+git rev-parse HEAD
+git ls-remote origin refs/heads/results/v14-12core
 ```
-
-第一条执行试跑。检查通过后第二条使用相同目录继续。也可以直接运行 full。求解器位置不同时，PowerShell 增加 -Solver 和 -OutputDir 参数，Linux 在阶段后依次指定求解器和输出目录。如果虚拟环境未激活，PowerShell 用 -Python 指定解释器，Linux 用 PYTHON 环境变量。
-
-## 来源与隔离
-
-本分支已包括实验所需的 AACBO 源码、物理接口、启动脚本与校验清单。克隆完整后，启动脚本直接校验 43 个本地文件，无需另行下载历史数据。第三方依赖和 RCAIDE 沿用 V12 的工作机环境。程序仅在基础文件缺失时才尝试从本地仓库或以下固定版本恢复。两个校验点只用于物理环境检查。
-
-https://github.com/Luyi1235/AACBO/tree/57e1f9e952edcff2387116dc65fadc408138c887
-
-如需分开检查，在仓库根目录依次执行以下命令。前三行无需运行求解器，最后一行仅核验两个物理点。试跑和正式阶段自动包含这些检查。
-
-```
-python setup_v13.py --offline
-python -B -m v13.machine plan --stage full
-python -B -m unittest -v v13.test_machine
-python -B -m v13.machine check --solver ../aacbo-solver
-```
-
-若依赖哈希不匹配，请保留已有目录，在新目录重新克隆。请勿将输出写入程序或求解器目录。程序禁止关闭断言。
-
-## 固定实验方案
-
-- 102 km、750 m，复杂机翼重量模型，4 航段，目标为最小化任务端电耗。总质量不超过 5670 kg，最低 SOC 不小于 0.65，全程油门在 [0,1]。同一空间和约束用于所有方法。
-- 以矩形、梯形和折线翼分别搭配 NMC 或 LFP。设计变量为电池类型、并联数、翼面积、展弦比、梢根比、折点位置、扭转角、速度和爬升率。矩形翼固定折点位置，电池类型决定有效并联数集合。
-- 初始 12 点每种子只评价一次，覆盖六类架构，各方法共享结果。后续每条轨迹只看自己已评价的设计。BO 方法每轮至多 512 个候选、两次局部细化、128 条 Sobol 路径。保留联合约束期望改进和求解可用概率。初始无可行解时先追求可行概率。
-- 试跑使用前 3 个种子，10 种方法各追加 12 次，共 396 次设计评价和 2 个校验点。完整实验使用 1351000 到 1362000 间隔 1000 的 12 个种子，各方法追加 36 次，共 4464 次设计评价和 2 个校验点。复用试跑时新增 4068 次。试跑与完整实验有重叠。
-- 12 个独立物理核，每核允许一个逻辑处理器，最多 12 个子进程，各数值库单线程。先运行两个校验点，再分阶段完成各轨迹。物理或算术失效占用预算。基础设施异常将隔离该轨迹，其他轨迹继续，缺项时不生成完整结论。相同配置和目录重复启动会校验并复用已完成结果，禁止同时写入同一目录。
-- 终点主指标是 N48 的已评价最优可行电耗。先报告有可行解的种子数，再对共同可行的种子计算“对照减 Linked”的配对差值。另列 N12、N24、N36，主动选点可行率、失效数和时间。每轮结果写入 raw，汇总在 analysis。试跑回传 return_pilot.zip，完整运行回传 return_full.zip 及相应校验文件。档案不含求解器和程序源码。
-
-| 程序标识 | 对照含义 |
-| --- | --- |
-| Linked | V13-B，V12 条件物理趋势、逐响应后验共享、质量和电耗逐级传播 |
-| Equal | 原 C10，能耗残差按完全共享和分电池独立等权混合 |
-| V13 | V13-A，沿 C10 原物理图按响应推断共享方式 |
-| LinkedAll | 与 B 相同的先验和传播，所有残差始终跨架构共享 |
-| LinkedTied | 与 B 相同，各响应共用同一个随机分区 |
-| LinkedPair | 与 B 相同，残差只在同翼型类别与电池组合内共享 |
-| Flat | 保留 B 的响应分区推断，以名义父节点计算趋势，保留电耗与 SOC 的代数耦合 |
-| MixedBO、GA、Random | 原 C10 的直接混合变量 BO、遗传算法和随机搜索 |
-
-应先比较 Linked 与 MixedBO、GA、Random 和 Equal，再比较 Linked 与 LinkedAll、LinkedTied、LinkedPair 和 Flat。V13-A 与 B 的差值同时含物理趋势和协方差变化，无法单独识别某一个模块。旧 V12 只在固定候选集上选点，没有在线参赛。
