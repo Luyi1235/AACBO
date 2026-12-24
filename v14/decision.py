@@ -64,7 +64,7 @@ def fit(rows,seed,mode='Adaptive',draws=128):
 
 def _batch(p,points,best,integrate):
     n=len(p.rows); x=pd.DataFrame(p.tp+points)
-    mu,K,pack,C,V=linked.priors(x)
+    mu,K,pack,C,V=getattr(p,"conditional_prior",linked.priors)(x)
     _,est,sd=ports.fit(np.zeros_like(mu),K,p.delta,p.ids,np.arange(n,len(x)))
     avg=[est[i,j].T for i,j in enumerate(p.choice)]
     sig=[sd[i,j].T for i,j in enumerate(p.choice)]
